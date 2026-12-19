@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   <link rel="preload" as="image" href="assets/img/brand/aurora.webp">
 </head>
 <body data-page="home">
@@ -84,9 +84,11 @@
     <!-- NB/002 FEATURE -->
     <section aria-labelledby="nb002">
       <div class="feature">
-        <div class="feature__art reveal">
+        <button class="feature__art feature__art--zoom reveal" type="button" data-zoom="nb002"
+          data-src="assets/img/designs/matterhorn-alpenglow.webp" data-alt="Grafika Alpenglow — Matterhorn o świcie"
+          data-label="NB / 002 // Alpenglow" data-href="produkt.html?id=matterhorn-alpenglow-tee" aria-label="Powiększ grafikę Alpenglow">
           <img src="assets/img/designs/matterhorn-alpenglow.webp" alt="Grafika Alpenglow — Matterhorn o świcie" loading="lazy" decoding="async">
-        </div>
+        </button>
         <div class="feature__body">
           <p class="label label--olive">Northbound / NB / 002 — Nowa seria</p>
           <h2 class="h2" id="nb002">Matterhorn<br>// 4478M</h2>
@@ -136,6 +138,26 @@
       </div>
     </section>
 
+    <!-- FIELD LOG — zdjęcia koszulek, klik = pełny ekran z zoomem -->
+    <section class="section look" aria-labelledby="look" data-lookbook>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="label label--olive">Field Log // Zapis z terenu</p>
+            <h2 class="h2" id="look">Z bliska</h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="lead look__lead">Kliknij zdjęcie, żeby obejrzeć nadruk z bliska — każdą kreskę, każdy znacznik.</p>
+            <div class="look__nav">
+              <button class="look__arrow" type="button" data-look-go="-1" aria-label="Przewiń w lewo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+              <button class="look__arrow" type="button" data-look-go="1" aria-label="Przewiń w prawo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="look__track" data-lookbook-track></div>
+    </section>
+
     <!-- FIELD DIVISION -->
     <section aria-labelledby="fd001">
       <div class="feature feature--rev">
@@ -145,9 +167,11 @@
           <p class="lead">Nowa linia Northway. Mniej gór, więcej sygnałów: szewrony, podziałki, celownik. Odzież do rozpoznania terenu — miejskiego też.</p>
           <div><a class="btn btn--ghost" href="sklep.html?kolekcja=FD/001">Zobacz FD / 001 <span class="arrow">→</span></a></div>
         </div>
-        <div class="feature__art reveal">
+        <button class="feature__art feature__art--zoom reveal" type="button" data-zoom="fd001"
+          data-src="assets/img/mockups/field-recon.webp" data-full="assets/img/mockups/field-recon-xl.webp" data-alt="Koszulka Field Reconnaissance"
+          data-label="FD / 001 // Field Reconnaissance" data-href="produkt.html?id=field-recon-tee" aria-label="Powiększ zdjęcie Field Reconnaissance">
           <img src="assets/img/mockups/field-recon.webp" alt="Koszulka Field Reconnaissance — trzy szewrony na plecach" loading="lazy" decoding="async">
-        </div>
+        </button>
       </div>
     </section>
 
@@ -188,7 +212,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/products.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/products.js?v=4"></script>
+  <script src="assets/js/app.js?v=4"></script>
 </body>
 </html>
