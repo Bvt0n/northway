@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sklep — NORTHWAY®</title>
+  <meta name="description" content="Wszystkie produkty Northway: koszulki heavyweight i oversized, plakaty Field Prints.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap page-head__row">
+        <div>
+          <p class="label label--olive" data-shop-kicker>Sklep // Wszystkie serie</p>
+          <h1 class="h1" data-shop-title>Sklep</h1>
+        </div>
+        <p class="lead" data-shop-lead style="max-width:38ch">Koszulki z ciężkiej bawełny i plakaty z tej samej serii. Każdy projekt ma swój kod i swoje miejsce na mapie.</p>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="wrap toolbar__in">
+        <div class="chips" role="group" aria-label="Typ produktu" data-filter="typ">
+          <button class="chip" type="button" data-value="" aria-pressed="true">Wszystko</button>
+          <button class="chip" type="button" data-value="tee" aria-pressed="false">Koszulki</button>
+          <button class="chip" type="button" data-value="poster" aria-pressed="false">Plakaty</button>
+        </div>
+        <div class="chips" role="group" aria-label="Seria" data-filter="kolekcja">
+          <button class="chip" type="button" data-value="" aria-pressed="true">Każda seria</button>
+          <button class="chip" type="button" data-value="NB/001" aria-pressed="false">NB / 001</button>
+          <button class="chip" type="button" data-value="NB/002" aria-pressed="false">NB / 002</button>
+          <button class="chip" type="button" data-value="FD/001" aria-pressed="false">FD / 001</button>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center">
+          <span class="label results-count" data-count aria-live="polite"></span>
+          <label class="sr-only" for="sort">Sortuj</label>
+          <select class="select" id="sort" data-sort>
+            <option value="">Polecane</option>
+            <option value="asc">Cena: rosnąco</option>
+            <option value="desc">Cena: malejąco</option>
+            <option value="name">Nazwa A–Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" style="border-bottom:0;padding-top:40px">
+      <div class="wrap">
+        <div class="grid" data-shop-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>

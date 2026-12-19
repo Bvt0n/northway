@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt i pomoc — NORTHWAY®</title>
+  <meta name="description" content="Kontakt z Northway, dostawa, zwroty i tabela rozmiarów.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap page-head__row">
+        <div>
+          <p class="label label--olive">Kontakt // Sygnał</p>
+          <h1 class="h1">Nadaj<br>sygnał.</h1>
+        </div>
+        <p class="lead" style="max-width:38ch">Pytanie o rozmiar, zamówienie albo współpracę? Odpisujemy w ciągu jednego dnia roboczego.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap contact">
+        <div class="contact__info">
+          <dl>
+            <div><dt class="label label--olive">E‑mail</dt><dd><a class="link" style="font-size:16px;letter-spacing:0;text-transform:none" href="mailto:kontakt@northway.pl">kontakt@northway.pl</a></dd></div>
+            <div><dt class="label label--olive">Instagram</dt><dd>@northway</dd></div>
+            <div><dt class="label label--olive">Godziny</dt><dd>Pon–Pt, 9:00–17:00</dd></div>
+          </dl>
+          <div style="margin-top:48px">
+            <svg class="scalebar" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true"><path d="M1 2v18M1 11h318M319 2v18M80 6v10M160 6v10M240 6v10" stroke="currentColor" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+            <p class="label label--dim" style="margin-top:14px">Sector 01 // Northern Survey</p>
+          </div>
+        </div>
+
+        <form data-contact novalidate>
+          <div class="fields">
+            <div class="field"><label for="c-name">Imię</label><input class="input" id="c-name" name="name" autocomplete="name" required><span class="field__err"></span></div>
+            <div class="field"><label for="c-email">E‑mail</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" required><span class="field__err"></span></div>
+            <div class="field full"><label for="c-topic">Temat</label>
+              <select class="input select" id="c-topic" name="topic" style="height:50px;font-size:16px;text-transform:none;letter-spacing:0">
+                <option>Zamówienie</option><option>Rozmiar i dopasowanie</option><option>Zwrot lub wymiana</option><option>Współpraca</option><option>Inne</option>
+              </select>
+            </div>
+            <div class="field full"><label for="c-msg">Wiadomość</label><textarea class="textarea" id="c-msg" name="msg" required></textarea><span class="field__err"></span></div>
+          </div>
+          <div style="margin-top:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <button class="btn btn--primary" type="submit">Wyślij wiadomość <span class="arrow">→</span></button>
+            <p class="form-note" data-contact-note aria-live="polite" style="margin:0"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq">
+      <div class="wrap contact">
+        <div>
+          <p class="label label--olive">Pomoc // FAQ</p>
+          <h2 class="h2" id="faq" style="margin-top:16px">Zanim<br>zapytasz</h2>
+        </div>
+        <div class="acc faq" style="margin-top:0">
+          <details id="dostawa">
+            <summary>Ile trwa dostawa i ile kosztuje?</summary>
+            <div class="acc__body"><p>Zamówienia wysyłamy w ciągu 48 godzin od zaksięgowania płatności. Paczkomat InPost — 14,99 zł, kurier DPD — 19,99 zł. Od 300 zł dostawa jest darmowa.</p></div>
+          </details>
+          <details id="zwroty">
+            <summary>Jak zwrócić lub wymienić produkt?</summary>
+            <div class="acc__body"><p>Masz 30 dni od doręczenia. Napisz na kontakt@northway.pl z numerem zamówienia — odeślemy etykietę zwrotną. Wymiana rozmiaru jest bezpłatna, jeśli produkt jest dostępny.</p></div>
+          </details>
+          <details id="rozmiary">
+            <summary>Tabela rozmiarów</summary>
+            <div class="acc__body">
+              <table class="table">
+                <thead><tr><th>Rozmiar</th><th>Heavyweight — klatka / długość</th><th>Oversized — klatka / długość</th></tr></thead>
+                <tbody>
+                  <tr><td>S</td><td>54 / 70 cm</td><td>58 / 72 cm</td></tr>
+                  <tr><td>M</td><td>57 / 72 cm</td><td>61 / 74 cm</td></tr>
+                  <tr><td>L</td><td>60 / 74 cm</td><td>64 / 76 cm</td></tr>
+                  <tr><td>XL</td><td>63 / 76 cm</td><td>67 / 78 cm</td></tr>
+                  <tr><td>XXL</td><td>66 / 78 cm</td><td>70 / 80 cm</td></tr>
+                </tbody>
+              </table>
+              <p style="margin:12px 0 0">Wymiary mierzone na płasko. Szerokość klatki pod pachami, długość od najwyższego punktu ramienia.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Czy serie wracają?</summary>
+            <div class="acc__body"><p>Nie. Każda seria (NB / 001, NB / 002, FD / 001…) ma ograniczony nakład. Gdy się skończy, idziemy dalej. Zapisz się do newslettera, żeby nie przegapić kolejnej.</p></div>
+          </details>
+          <details>
+            <summary>Jak prać koszulkę z nadrukiem?</summary>
+            <div class="acc__body"><p>W 30°C, na lewej stronie, bez suszarki bębnowej. Nie prasuj po nadruku. Wtedy grafika wytrzyma tyle co sama koszulka.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var form = document.querySelector("[data-contact]");
+      var note = document.querySelector("[data-contact-note]");
+      var rules = {
+        name: function (v) { return v.length > 1 || "Podaj imię."; },
+        email: function (v) { return NW.EMAIL_RE.test(v) || "Podaj poprawny e‑mail."; },
+        msg: function (v) { return v.length > 9 || "Napisz trochę więcej (min. 10 znaków)."; }
+      };
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var bad = null;
+        Object.keys(rules).forEach(function (n) {
+          var el = form.elements[n], r = rules[n](el.value.trim()), err = el.parentNode.querySelector(".field__err");
+          if (r === true) { el.removeAttribute("aria-invalid"); err.textContent = ""; }
+          else { el.setAttribute("aria-invalid", "true"); err.textContent = r; bad = bad || el; }
+        });
+        if (bad) { bad.focus(); return; }
+        var list = JSON.parse(localStorage.getItem("nw_messages") || "[]");
+        list.push({ name: form.elements.name.value, email: form.elements.email.value, topic: form.elements.topic.value, msg: form.elements.msg.value, at: new Date().toISOString() });
+        localStorage.setItem("nw_messages", JSON.stringify(list));
+        note.textContent = "Sygnał odebrany. Wersja testowa — wiadomość zapisana lokalnie.";
+        note.className = "form-note is-ok";
+        form.reset();
+      });
+      // open FAQ item from hash
+      if (location.hash) { var d = document.querySelector(location.hash); if (d && d.tagName === "DETAILS") d.open = true; }
+    })();
+  </script>
+</body>
+</html>

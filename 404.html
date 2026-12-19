@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zgubiony szlak — NORTHWAY®</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <!-- GitHub Pages serwuje 404 pod dowolną ścieżką — base wskazuje katalog repozytorium -->
+  <script>
+    (function () {
+      var seg = location.pathname.split("/").filter(Boolean)[0];
+      var base = location.hostname.endsWith("github.io") && seg ? "/" + seg + "/" : "/";
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="404">
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="wrap lost">
+      <p class="label label--olive">Błąd nawigacji // 404 // Poza mapą</p>
+      <h1 class="display" style="font-size:clamp(56px,11vw,180px)">Zgubiony<br>szlak.</h1>
+      <p class="lead">Tej strony nie ma na mapie. Złap azymut i wróć na trasę.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn--primary" href="index.html">Strona główna <span class="arrow">→</span></a>
+        <a class="btn btn--ghost" href="sklep.html">Sklep</a>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
