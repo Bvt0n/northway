@@ -31,10 +31,12 @@
   $("[data-crumbs]").insertAdjacentHTML("beforeend", `<span>/</span><span aria-current="page">${esc(p.name)}</span>`);
 
   const views = [
-    { key: "mock", label: isTee ? "Koszulka" : "Plakat w ramie" },
+    ...(p.photo || !isTee ? [{ key: "mock", label: isTee ? "Koszulka" : "Plakat w ramie" }] : []),
     { key: "flat", label: "Grafika" },
     { key: "detail", label: "Detal nadruku" }
   ];
+  state.view = views[0].key;
+  const multiColor = isTee && p.colors.length > 1;
 
   const perkIcon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${d}</svg>`;
 
@@ -61,10 +63,10 @@
   <div class="buy">
     <p class="label label--olive"><span>${esc(p.code)}</span><span>//</span><span>${esc(p.meta)}</span></p>
     <h1 class="h1" style="font-size:clamp(36px,4.4vw,64px)">${esc(p.name)}</h1>
-    <p class="buy__fit">${esc(p.fit)}${isTee ? " — 100% bawełna, 240 g/m²" : ""}</p>
+    <p class="buy__fit">${esc(p.fit)}${isTee ? ` — ${COLORS[state.color].label}, 100% bawełna, 240 g/m²` : ""}</p>
     <p class="buy__price" data-price>${price(p.sizePrices ? Math.min(...Object.values(p.sizePrices)) : p.price)}</p>
 
-    ${isTee ? `<div class="buy__group">
+    ${multiColor ? `<div class="buy__group">
       <div class="buy__group-head"><span class="label">Kolor: <span data-color-label>${COLORS[state.color].label}</span></span></div>
       <div class="colors" role="group" aria-label="Kolor">
         ${p.colors.map((c) => `<button class="color-opt" type="button" data-color="${c}" aria-pressed="${c === state.color}"><span class="swatch-dot" style="background:${COLORS[c].fabric}"></span>${COLORS[c].label}</button>`).join("")}
@@ -119,7 +121,7 @@
 
   /* ---------- Gallery ---------- */
   const main = $("[data-main]");
-  const flatSrc = () => `assets/img/designs/${(p.prints && p.prints[state.color]) || p.image}.webp`;
+  const flatSrc = () => `assets/img/designs/${p.image}.webp`;
   function viewHTML(v, large) {
     if (v === "mock") return mockup(p, state.color, { large });
     if (v === "flat") return `<img src="${flatSrc()}" alt="${esc(p.name)} — grafika" decoding="async">`;
@@ -127,7 +129,7 @@
   }
   function renderGallery() {
     main.innerHTML = viewHTML(state.view, true) + `<span class="gallery__tag label">${esc(p.code)} // ${views.find((v) => v.key === state.view).label}</span>`;
-    main.classList.toggle("is-dark", state.view !== "mock");
+    main.classList.toggle("is-dark", !(state.view === "mock" && !isTee));
     $$(".gallery__thumb").forEach((t) => {
       t.innerHTML = viewHTML(t.dataset.view, false);
       t.setAttribute("aria-pressed", String(t.dataset.view === state.view));

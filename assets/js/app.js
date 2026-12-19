@@ -25,65 +25,21 @@
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6M10.5 12h3M12 10.5v3"/></svg>`;
   const closeIcon = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg>';
 
-  /* ---------- T-shirt mockup ---------- */
-  const TEE =
-    "M228 44 C250 96 350 96 372 44 L470 72 C512 86 542 112 566 150 L592 236 L500 264 L472 198 L476 640 C400 652 200 652 124 640 L128 198 L100 264 L8 236 L34 150 C58 112 88 86 130 72 Z";
-  let teeUid = 0;
-  function teeSVG(p, colorKey = "black", opts = {}) {
-    const c = COLORS[colorKey] || COLORS.black;
-    const print = (p.prints && p.prints[colorKey]) || p.image;
-    const size = opts.large ? "" : "-sm";
-    const id = "t" + ++teeUid;
-    return `<svg class="tee" viewBox="-20 -10 640 700" role="img" aria-label="${esc(p.name)} — koszulka ${esc(c.label)}">
-<defs>
-  <clipPath id="${id}c"><path d="${TEE}"/></clipPath>
-  <linearGradient id="${id}g" x1="0" x2="1" y1="0" y2="0">
-    <stop offset="0" stop-color="#000" stop-opacity=".55"/>
-    <stop offset=".2" stop-color="#fff" stop-opacity=".03"/>
-    <stop offset=".48" stop-color="#fff" stop-opacity=".07"/>
-    <stop offset=".8" stop-color="#fff" stop-opacity=".02"/>
-    <stop offset="1" stop-color="#000" stop-opacity=".55"/>
-  </linearGradient>
-  <linearGradient id="${id}v" x1="0" x2="0" y1="0" y2="1">
-    <stop offset="0" stop-color="#fff" stop-opacity=".05"/>
-    <stop offset=".75" stop-color="#000" stop-opacity="0"/>
-    <stop offset="1" stop-color="#000" stop-opacity=".35"/>
-  </linearGradient>
-  <filter id="${id}b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
-  <filter id="${id}n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer></filter>
-</defs>
-<ellipse cx="300" cy="650" rx="250" ry="16" fill="#3b2f1c" opacity=".22" filter="url(#${id}b)"/>
-<g clip-path="url(#${id}c)">
-  <rect x="0" y="0" width="600" height="680" fill="${c.fabric}"/>
-  <image href="assets/img/designs/${print}${size}.webp" x="188" y="124" width="224" height="300" preserveAspectRatio="xMidYMin meet" style="mix-blend-mode:screen" opacity=".95"/>
-  <rect x="0" y="0" width="600" height="680" fill="url(#${id}g)"/>
-  <rect x="0" y="0" width="600" height="680" fill="url(#${id}v)"/>
-  <g fill="none" stroke-linecap="round" filter="url(#${id}b)">
-    <path d="M190 230 C178 360 196 500 176 650" stroke="#fff" stroke-opacity=".05" stroke-width="22"/>
-    <path d="M420 250 C430 380 410 520 430 650" stroke="#000" stroke-opacity=".28" stroke-width="26"/>
-    <path d="M300 470 C330 540 320 600 340 660" stroke="#000" stroke-opacity=".18" stroke-width="18"/>
-    <path d="M60 170 C80 200 100 220 120 236" stroke="#fff" stroke-opacity=".05" stroke-width="18"/>
-  </g>
-  <rect x="0" y="0" width="600" height="680" filter="url(#${id}n)"/>
-</g>
-<path d="M228 44 C262 30 338 30 372 44 C350 96 250 96 228 44Z" fill="#0a0a09"/>
-<path d="M228 44 C250 96 350 96 372 44" fill="none" stroke="${c.rib}" stroke-width="12"/>
-<path d="M233 47 C254 90 346 90 367 47" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1"/>
-<g fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.2">
-  <path d="M130 72 C142 120 140 160 128 198"/><path d="M470 72 C458 120 460 160 472 198"/>
-  <path d="M14 222 L104 250" stroke-dasharray="3 4"/><path d="M586 222 L496 250" stroke-dasharray="3 4"/>
-  <path d="M126 624 C200 636 400 636 474 624" stroke-dasharray="3 4"/>
-</g>
-</svg>`;
-  }
-
+  /* ---------- Product imagery ----------
+     photo  -> zdjęcie koszulki (assets/img/mockups)
+     brak   -> sama grafika (assets/img/designs)
+     poster -> grafika w ramie na papierze */
   function posterFrame(p, opts = {}) {
     const size = opts.large ? "" : "-sm";
     return `<div class="frame"><img class="frame__img" src="assets/img/designs/${p.image}${size}.webp" alt="${esc(p.name)} — plakat" loading="lazy" decoding="async"></div>`;
   }
 
-  function mockup(p, colorKey, opts) {
-    return p.type === "poster" ? posterFrame(p, opts) : teeSVG(p, colorKey || (p.colors || ["black"])[0], opts);
+  function mockup(p, _color, opts = {}) {
+    if (p.type === "poster") return posterFrame(p, opts);
+    const size = opts.large ? "" : "-sm";
+    const src = p.photo ? `assets/img/mockups/${p.photo}${size}.webp` : `assets/img/designs/${p.image}${size}.webp`;
+    const alt = p.photo ? `${p.name} — koszulka, nadruk na plecach` : `${p.name} — grafika nadruku`;
+    return `<img class="shot${p.photo ? " shot--photo" : ""}" src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
   }
 
   /* ---------- Product helpers ---------- */
@@ -96,7 +52,7 @@
     const badge = p.badge
       ? `<span class="card__badge label ${p.badge === "Nowość" ? "card__badge--terra" : ""}">${esc(p.badge)}</span>`
       : "";
-    const swatches = (p.colors || [])
+    const swatches = (p.colors && p.colors.length > 1 ? p.colors : [])
       .map((k) => `<span class="swatch-dot" style="background:${COLORS[k].fabric}" title="${esc(COLORS[k].label)}"></span>`)
       .join("");
     const pr = p.sizePrices ? `od ${price(fromPrice(p))}` : price(p.price);
@@ -104,7 +60,7 @@
   <div class="card__media">
     ${badge}
     ${mockup(p)}
-    <img class="card__flat" src="assets/img/designs/${p.image}-sm.webp" alt="" loading="lazy" decoding="async">
+    ${p.photo || p.type === "poster" ? `<img class="card__flat" src="assets/img/designs/${p.image}-sm.webp" alt="" loading="lazy" decoding="async">` : ""}
   </div>
   <div class="card__body">
     <span class="label label--olive">${esc(p.code)} // ${esc(p.meta)}</span>
@@ -153,7 +109,7 @@
 
   function lineItem(l) {
     const k = Cart.key(l);
-    const color = l.color ? ` / ${COLORS[l.color].label}` : "";
+    const color = l.color && COLORS[l.color] ? ` / ${COLORS[l.color].label}` : "";
     return `<div class="line-item" data-key="${esc(k)}">
   <a class="line-item__img" href="${url(l.p)}">${mockup(l.p, l.color)}</a>
   <div>
@@ -208,7 +164,7 @@
     const typ = new URLSearchParams(location.search).get("typ");
     const active = page === "shop" && typ ? `shop-${typ}` : page;
     const navLinks = NAV.map((n) => `<a href="${n.href}"${n.page === active ? ' aria-current="page"' : ""}>${n.label}</a>`).join("");
-    const tick = `<span>Darmowa dostawa od ${FREE_SHIP} zł</span><b>Northbound / NB / 002 — Matterhorn // 4478M</b><span>Zwrot do 30 dni</span><b>Keep North.</b><span>Wysyłka w 48 h</span><b>Field Division / FD / 001</b>`;
+    const tick = `<span>Darmowa dostawa od ${FREE_SHIP} zł</span><b>Northbound / NB / 002 — Matterhorn // 4478M</b><span>Zwrot do 30 dni</span><b>Keep North.</b><span>Wysyłka w 48 h</span><b>Archive / AR / 001 — Expedition Record</b>`;
 
     const h = $("#site-header");
     if (h) {
@@ -271,6 +227,7 @@
           <li><a href="sklep.html?typ=poster">Plakaty</a></li>
           <li><a href="sklep.html?kolekcja=NB/002">NB / 002 Matterhorn</a></li>
           <li><a href="sklep.html?kolekcja=FD/001">FD / 001 Field Division</a></li>
+          <li><a href="sklep.html?kolekcja=AR/001">AR / 001 Archive</a></li>
         </ul>
       </div>
       <div>
@@ -442,7 +399,7 @@
   }
 
   window.NW = {
-    PRODUCTS, COLORS, FREE_SHIP, $, $$, esc, price, byId, unitPrice, url, card, mockup, teeSVG,
+    PRODUCTS, COLORS, FREE_SHIP, $, $$, esc, price, byId, unitPrice, url, card, mockup,
     monogram, scalebar, crosshair, Cart, lineItem, bindLineControls, shipMeter, toast, openCart,
     observeReveals, EMAIL_RE
   };
