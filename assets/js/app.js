@@ -39,7 +39,7 @@
     const size = opts.large ? "" : "-sm";
     const src = p.photo ? `assets/img/mockups/${p.photo}${size}.webp` : `assets/img/designs/${p.image}${size}.webp`;
     const alt = p.photo ? `${p.name} — koszulka, nadruk na plecach` : `${p.name} — grafika nadruku`;
-    return `<img class="shot${p.photo ? " shot--photo" : ""}" src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    return `<img class="shot${p.photo ? " shot--photo" : ""}" src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')">`;
   }
 
   /* ---------- Product helpers ---------- */
@@ -360,6 +360,290 @@
     });
   }
 
+  /* ---------- Lightbox ----------
+     Pełny ekran, zoom do 8×: kółko myszy, szczypanie, podwójne kliknięcie / tapnięcie,
+     przyciski +/−, klawiatura (+ − 0 ← → Esc). Przeciąganie przesuwa powiększone zdjęcie,
+     a przy 100% przesunięcie w bok przełącza zdjęcie.
+     item = { src, full?, alt, label?, href? } — `full` to wersja w pełnej rozdzielczości. */
+  const fullSrc = (p) => (p.photo ? `assets/img/mockups/${p.photo}-xl.webp` : null);
+
+  const Lightbox = (() => {
+    const MAX = 8;
+    let el, stage, img, items = [], idx = 0, lastFocus = null;
+    let s = 1, tx = 0, ty = 0;
+    const ptrs = new Map();
+    let gesture = null, lastTap = { t: 0, x: 0, y: 0 }, hideTimer = 0;
+
+    function build() {
+      el = document.createElement("div");
+      el.className = "lb";
+      el.hidden = true;
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-modal", "true");
+      el.setAttribute("aria-label", "Podgląd zdjęcia");
+      el.innerHTML = `
+        <div class="lb__bar">
+          <span class="label lb__count" data-lb-count></span>
+          <span class="label label--olive lb__cap" data-lb-cap></span>
+          <div class="lb__tools">
+            <button class="lb__btn" type="button" data-lb-zoom="-1" aria-label="Pomniejsz"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="label lb__pct" type="button" data-lb-reset data-lb-pct aria-label="Dopasuj do ekranu">100%</button>
+            <button class="lb__btn" type="button" data-lb-zoom="1" aria-label="Powiększ"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="lb__btn lb__close" type="button" data-lb-close aria-label="Zamknij (Esc)">${closeIcon}</button>
+          </div>
+        </div>
+        <div class="lb__stage" data-lb-stage><img class="lb__img" alt="" draggable="false"></div>
+        <button class="lb__nav lb__nav--prev" type="button" data-lb-go="-1" aria-label="Poprzednie zdjęcie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        <button class="lb__nav lb__nav--next" type="button" data-lb-go="1" aria-label="Następne zdjęcie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        <div class="lb__foot">
+          <div class="lb__thumbs" data-lb-thumbs></div>
+          <a class="link lb__link" data-lb-link hidden>Zobacz produkt <span>→</span></a>
+          <span class="label label--dim lb__hint">Scroll lub szczypnięcie — zoom · 2× klik — przybliż · przeciągnij — przesuń</span>
+        </div>`;
+      document.body.appendChild(el);
+      stage = $("[data-lb-stage]", el);
+      img = $(".lb__img", el);
+
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("[data-lb-close]")) return close();
+        const go = e.target.closest("[data-lb-go]");
+        if (go) return show(idx + Number(go.dataset.lbGo));
+        const z = e.target.closest("[data-lb-zoom]");
+        if (z) return zoomAt(Number(z.dataset.lbZoom) > 0 ? s * 1.6 : s / 1.6, 0, 0, true);
+        if (e.target.closest("[data-lb-reset]")) return reset(true);
+        const t = e.target.closest("[data-lb-thumb]");
+        if (t) return show(Number(t.dataset.lbThumb));
+      });
+      stage.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const c = local(e);
+        const k = Math.exp(-(e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY) * 0.0016);
+        zoomAt(s * k, c.x, c.y);
+      }, { passive: false });
+      stage.addEventListener("pointerdown", onDown);
+      stage.addEventListener("pointermove", onMove);
+      stage.addEventListener("pointerup", onUp);
+      stage.addEventListener("pointercancel", onUp);
+      window.addEventListener("resize", () => { if (!el.hidden) clamp(), apply(); });
+    }
+
+    // pozycja kursora względem środka zdjęcia (bez transformacji)
+    function local(e) {
+      const r = stage.getBoundingClientRect();
+      return {
+        x: e.clientX - r.left - (img.offsetLeft + img.offsetWidth / 2),
+        y: e.clientY - r.top - (img.offsetTop + img.offsetHeight / 2)
+      };
+    }
+    function clamp() {
+      const mx = Math.max(0, (img.offsetWidth * s - stage.clientWidth) / 2);
+      const my = Math.max(0, (img.offsetHeight * s - stage.clientHeight) / 2);
+      tx = Math.min(mx, Math.max(-mx, tx));
+      ty = Math.min(my, Math.max(-my, ty));
+    }
+    function apply(animate) {
+      img.classList.toggle("is-anim", !!animate);
+      img.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+      stage.classList.toggle("is-zoomed", s > 1.01);
+      $("[data-lb-pct]", el).textContent = `${Math.round(s * 100)}%`;
+    }
+    function zoomAt(ns, cx, cy, animate) {
+      ns = Math.min(MAX, Math.max(1, ns));
+      // punkt pod kursorem zostaje w miejscu
+      tx = cx - (cx - tx) * (ns / s);
+      ty = cy - (cy - ty) * (ns / s);
+      s = ns;
+      if (s === 1) tx = ty = 0;
+      clamp();
+      apply(animate);
+    }
+    function reset(animate) { s = 1; tx = ty = 0; apply(animate); }
+
+    function onDown(e) {
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* np. zdarzenie syntetyczne */ }
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        gesture = { type: "pinch", d: Math.hypot(a.x - b.x, a.y - b.y), s, tx, ty, mid: local({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 }) };
+      } else {
+        gesture = { type: "drag", x0: e.clientX, y0: e.clientY, tx, ty, moved: false };
+      }
+    }
+    function onMove(e) {
+      if (!ptrs.has(e.pointerId) || !gesture) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (gesture.type === "pinch" && ptrs.size >= 2) {
+        const [a, b] = [...ptrs.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        s = gesture.s; tx = gesture.tx; ty = gesture.ty;
+        zoomAt(gesture.s * (d / gesture.d), gesture.mid.x, gesture.mid.y);
+        return;
+      }
+      if (gesture.type !== "drag") return;
+      const dx = e.clientX - gesture.x0, dy = e.clientY - gesture.y0;
+      if (Math.abs(dx) + Math.abs(dy) > 6) gesture.moved = true;
+      if (s > 1.01) {
+        tx = gesture.tx + dx; ty = gesture.ty + dy;
+        clamp(); apply();
+      } else if (items.length > 1) {
+        img.style.transform = `translateX(${dx}px)`;
+      }
+    }
+    function onUp(e) {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.delete(e.pointerId);
+      const g = gesture;
+      if (ptrs.size > 0) {
+        // po szczypaniu zostaje jeden palec — przechodzimy płynnie w przesuwanie
+        const [p] = [...ptrs.values()];
+        gesture = { type: "drag", x0: p.x, y0: p.y, tx, ty, moved: true };
+        return;
+      }
+      gesture = null;
+      if (!g || g.type !== "drag") return;
+      const dx = e.clientX - g.x0;
+      if (s <= 1.01 && g.moved) {
+        if (Math.abs(dx) > 60 && items.length > 1) return show(idx + (dx < 0 ? 1 : -1));
+        return apply(true);
+      }
+      if (g.moved) return;
+      // tap / klik
+      const now = Date.now();
+      const c = local(e);
+      // przy setPointerCapture celem jest zawsze scena, więc sprawdzamy położenie kursora
+      const ir = img.getBoundingClientRect();
+      const onImg = e.clientX >= ir.left && e.clientX <= ir.right && e.clientY >= ir.top && e.clientY <= ir.bottom;
+      if (now - lastTap.t < 320 && Math.hypot(c.x - lastTap.x, c.y - lastTap.y) < 30) {
+        lastTap.t = 0;
+        if (s > 1.01) reset(true); else zoomAt(2.5, c.x, c.y, true);
+        return;
+      }
+      lastTap = { t: now, x: c.x, y: c.y };
+      if (!onImg && s <= 1.01) close();
+    }
+
+    function show(i) {
+      if (!items.length) return;
+      idx = (i + items.length) % items.length;
+      const it = items[idx];
+      reset();
+      img.classList.remove("is-loaded");
+      img.alt = it.alt || "";
+      let first = true;
+      img.onload = () => {
+        img.classList.add("is-loaded");
+        // np. „Detal nadruku” otwiera się od razu przybliżony
+        if (first && it.zoom) zoomAt(it.zoom, 0, -img.offsetHeight * 0.04, true);
+        first = false;
+      };
+      img.src = it.src;
+      if (it.full && it.full !== it.src) {
+        const hi = new Image();
+        hi.onload = () => { if (items[idx] === it) img.src = it.full; };
+        hi.src = it.full;
+      }
+      $("[data-lb-count]", el).textContent = `${String(idx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+      $("[data-lb-cap]", el).textContent = it.label || "";
+      const link = $("[data-lb-link]", el);
+      link.hidden = !it.href;
+      if (it.href) link.href = it.href;
+      el.classList.toggle("is-single", items.length < 2);
+      $$("[data-lb-thumb]", el).forEach((t) => t.setAttribute("aria-current", String(Number(t.dataset.lbThumb) === idx)));
+      const cur = $(`[data-lb-thumb="${idx}"]`, el);
+      if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+
+    function onKey(e) {
+      if (el.hidden) return;
+      if (e.key === "Escape") { e.stopPropagation(); close(); }
+      else if (e.key === "ArrowRight") show(idx + 1);
+      else if (e.key === "ArrowLeft") show(idx - 1);
+      else if (e.key === "+" || e.key === "=") zoomAt(s * 1.6, 0, 0, true);
+      else if (e.key === "-") zoomAt(s / 1.6, 0, 0, true);
+      else if (e.key === "0") reset(true);
+      else if (e.key === "Tab") {
+        // fokus zostaje w oknie
+        const f = $$("button:not([hidden]), a:not([hidden])", el).filter((n) => n.offsetParent);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+
+    function open(list, i = 0) {
+      if (!el) build();
+      clearTimeout(hideTimer);
+      items = list;
+      lastFocus = document.activeElement;
+      $("[data-lb-thumbs]", el).innerHTML = list.length > 1
+        ? list.map((it, n) => `<button class="lb__thumb" type="button" data-lb-thumb="${n}" aria-label="Zdjęcie ${n + 1}"><img src="${esc(it.thumb || it.src)}" alt="" loading="lazy"></button>`).join("")
+        : "";
+      el.hidden = false;
+      document.documentElement.classList.add("is-locked");
+      requestAnimationFrame(() => el.classList.add("is-open"));
+      document.addEventListener("keydown", onKey, true);
+      show(i);
+      $("[data-lb-close]", el).focus({ preventScroll: true });
+    }
+    function close() {
+      el.classList.remove("is-open");
+      document.removeEventListener("keydown", onKey, true);
+      document.documentElement.classList.remove("is-locked");
+      hideTimer = setTimeout(() => { el.hidden = true; img.removeAttribute("src"); }, 220);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    return { open, close };
+  })();
+
+  // Dowolny element z [data-zoom] otwiera lightbox; elementy z tym samym data-zoom tworzą galerię.
+  function bindZoomables() {
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-zoom]");
+      if (!t) return;
+      e.preventDefault();
+      const group = $$(`[data-zoom="${t.dataset.zoom}"]`);
+      const list = group.map((n) => ({
+        src: n.dataset.src, full: n.dataset.full, thumb: n.dataset.thumb,
+        alt: n.dataset.alt || "", label: n.dataset.label, href: n.dataset.href
+      }));
+      Lightbox.open(list, group.indexOf(t));
+    });
+  }
+
+  // Taśma zdjęć z terenu na stronie głównej — wszystkie koszulki ze zdjęciem.
+  function renderLookbook() {
+    const el = $("[data-lookbook]");
+    if (!el) return;
+    const list = PRODUCTS.filter((p) => p.type === "tee" && p.photo);
+    const track = $("[data-lookbook-track]", el);
+    track.innerHTML = list.map((p, i) => `
+      <figure class="look__item">
+        <button class="look__btn" type="button" data-zoom="look"
+          data-src="assets/img/mockups/${p.photo}.webp" data-full="${fullSrc(p)}" data-thumb="assets/img/mockups/${p.photo}-sm.webp"
+          data-alt="${esc(p.name)} — koszulka, nadruk na plecach" data-label="${esc(p.code)} // ${esc(p.name)}" data-href="${url(p)}"
+          aria-label="Powiększ zdjęcie: ${esc(p.name)}">
+          <img class="shot shot--photo" src="assets/img/mockups/${p.photo}-sm.webp" srcset="assets/img/mockups/${p.photo}-sm.webp 600w, assets/img/mockups/${p.photo}.webp 1200w" sizes="(max-width: 700px) 78vw, 30vw" alt="${esc(p.name)} — koszulka" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')">
+          <span class="look__zoom" aria-hidden="true">${zoomIcon}</span>
+        </button>
+        <figcaption><span class="label label--dim">${String(i + 1).padStart(2, "0")} — ${esc(p.code)}</span><a class="look__name" href="${url(p)}">${esc(p.name)}</a></figcaption>
+      </figure>`).join("");
+    const step = () => Math.max(260, track.clientWidth * 0.8);
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-look-go]");
+      if (b) track.scrollBy({ left: step() * Number(b.dataset.lookGo), behavior: "smooth" });
+    });
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      $("[data-look-go='-1']", el).disabled = track.scrollLeft <= 2;
+      $("[data-look-go='1']", el).disabled = track.scrollLeft >= max;
+    };
+    track.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  }
+  const zoomIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>';
+
   /* ---------- Init ---------- */
   function init() {
     renderLayout();
@@ -394,6 +678,8 @@
       el.innerHTML = list.map(card).join("");
     });
 
+    renderLookbook();
+    bindZoomables();
     bindSignup();
     observeReveals();
   }
@@ -401,7 +687,7 @@
   window.NW = {
     PRODUCTS, COLORS, FREE_SHIP, $, $$, esc, price, byId, unitPrice, url, card, mockup,
     monogram, scalebar, crosshair, Cart, lineItem, bindLineControls, shipMeter, toast, openCart,
-    observeReveals, EMAIL_RE
+    observeReveals, EMAIL_RE, Lightbox, fullSrc, zoomIcon
   };
 
   // Skrypty są ładowane na końcu <body>, więc DOM jest już gotowy.

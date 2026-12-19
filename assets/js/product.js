@@ -128,18 +128,75 @@
     return `<img class="is-detail" src="${flatSrc()}" alt="${esc(p.name)} — detal nadruku" decoding="async">`;
   }
   function renderGallery() {
-    main.innerHTML = viewHTML(state.view, true) + `<span class="gallery__tag label">${esc(p.code)} // ${views.find((v) => v.key === state.view).label}</span>`;
+    // Na widoku grafiki nadruk ma własny podpis w lewym dolnym rogu — nie nakładamy drugiego.
+    main.innerHTML = viewHTML(state.view, true)
+      + (state.view === "flat" ? "" : `<span class="gallery__tag label">${esc(p.code)} // ${views.find((v) => v.key === state.view).label}</span>`)
+      + `<span class="gallery__zoom label" aria-hidden="true">${window.NW.zoomIcon}<span>Powiększ</span></span>`;
     main.classList.toggle("is-dark", !(state.view === "mock" && !isTee));
     $$(".gallery__thumb").forEach((t) => {
       t.innerHTML = viewHTML(t.dataset.view, false);
       t.setAttribute("aria-pressed", String(t.dataset.view === state.view));
     });
   }
+  function setView(key) {
+    state.view = key;
+    renderGallery();
+  }
   $(".gallery__thumbs").addEventListener("click", (e) => {
     const t = e.target.closest("[data-view]");
-    if (!t) return;
-    state.view = t.dataset.view;
-    renderGallery();
+    if (t) setView(t.dataset.view);
+  });
+
+  /* ---------- Powiększanie ---------- */
+  const viewLabel = (v) => `${p.code} // ${v.label}`;
+  const lbItems = () => views.map((v) => {
+    if (v.key === "mock" && isTee) {
+      return { src: `assets/img/mockups/${p.photo}.webp`, full: window.NW.fullSrc(p), thumb: `assets/img/mockups/${p.photo}-sm.webp`, alt: `${p.name} — koszulka`, label: viewLabel(v) };
+    }
+    // grafika, detal i plakat pokazujemy jako pełną grafikę — detal od razu przybliżony
+    return { src: flatSrc(), thumb: `assets/img/designs/${p.image}-sm.webp`, alt: `${p.name} — grafika`, label: viewLabel(v), zoom: v.key === "detail" ? 2.2 : 0 };
+  });
+  const openZoom = () => window.NW.Lightbox.open(lbItems(), views.findIndex((v) => v.key === state.view));
+
+  main.setAttribute("role", "button");
+  main.setAttribute("tabindex", "0");
+  main.setAttribute("aria-label", "Powiększ zdjęcie na pełny ekran");
+  main.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(); }
+  });
+
+  // Komputer: lupa podąża za kursorem. Telefon: przesunięcie w bok zmienia widok.
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  main.addEventListener("pointermove", (e) => {
+    if (!fine.matches || e.pointerType !== "mouse" || state.view === "detail") return;
+    const im = main.querySelector("img");
+    if (!im) return;
+    const r = main.getBoundingClientRect();
+    im.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+    main.classList.add("is-loupe");
+  });
+  main.addEventListener("pointerleave", () => main.classList.remove("is-loupe"));
+
+  let swipe = null, swiped = false;
+  main.addEventListener("pointerdown", (e) => {
+    swiped = false;
+    if (e.pointerType !== "mouse") swipe = { x: e.clientX, y: e.clientY };
+  });
+  main.addEventListener("pointerup", (e) => {
+    if (!swipe) return;
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiped = true;
+      const i = views.findIndex((v) => v.key === state.view);
+      setView(views[(i + (dx < 0 ? 1 : -1) + views.length) % views.length].key);
+    }
+  });
+  main.addEventListener("pointercancel", () => (swipe = null));
+  main.addEventListener("click", () => {
+    if (swiped) { swiped = false; return; }
+    main.classList.remove("is-loupe");
+    openZoom();
   });
 
   /* ---------- Options ---------- */
