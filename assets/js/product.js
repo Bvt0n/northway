@@ -236,6 +236,7 @@
   });
 
   function addToCart() {
+    if (soldOut) return;
     if (!state.size) {
       $("[data-msg]").textContent = isTee ? "Wybierz rozmiar." : "Wybierz format.";
       $(".sizes button:not(:disabled)").focus();
@@ -249,6 +250,15 @@
   }
 
   renderGallery();
+
+  // Wszystkie rozmiary wyprzedane — przycisk nieaktywny, jasny komunikat zamiast „wybierz rozmiar”.
+  const soldOut = !Object.values(p.sizes).some(Boolean);
+  if (soldOut) {
+    const btn = $("[data-add]");
+    btn.textContent = "Wyprzedane";
+    btn.disabled = true;
+    $("[data-msg]").textContent = "Ta seria się wyprzedała. Zapisz się do newslettera, żeby nie przegapić następnej.";
+  }
 
   /* ---------- Related ---------- */
   const related = PRODUCTS.filter((x) => x.id !== p.id && x.type === p.type)

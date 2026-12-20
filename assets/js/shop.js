@@ -7,7 +7,14 @@
   const params = new URLSearchParams(location.search);
   const state = { typ: params.get("typ") || "", kolekcja: params.get("kolekcja") || "", sort: params.get("sort") || "" };
 
-  const plural = (n) => (n === 1 ? "produkt" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "produkty" : "produktów");
+  // Filtry serii z katalogu (tylko serie, w których coś jest) — nowa seria z panelu pojawi się sama.
+  const collGroup = $('[data-filter="kolekcja"]');
+  Object.keys(COLL)
+    .filter((k) => PRODUCTS.some((p) => p.collection === k))
+    .forEach((k) => collGroup.insertAdjacentHTML("beforeend",
+      `<button class="chip" type="button" data-value="${k}" aria-pressed="false">${COLL[k].code}</button>`));
+
+  const plural =(n) => (n === 1 ? "produkt" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "produkty" : "produktów");
 
   function render() {
     let list = PRODUCTS.filter((p) => (!state.typ || p.type === state.typ) && (!state.kolekcja || p.collection === state.kolekcja));

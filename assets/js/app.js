@@ -2,7 +2,8 @@
 (function () {
   "use strict";
 
-  const PRODUCTS = window.NW_PRODUCTS || [];
+  // `hidden: true` (ustawiane w panelu admina) chowa produkt w całym sklepie.
+  const PRODUCTS = (window.NW_PRODUCTS || []).filter((p) => !p.hidden);
   const COLORS = window.NW_COLORS || {};
   const FREE_SHIP = 300;
   const CART_KEY = "nw_cart_v1";
@@ -52,9 +53,12 @@
   const collName = (p) => ((window.NW_COLLECTIONS || {})[p.collection] || { name: "" }).name.split(" — ")[0];
 
   function card(p) {
-    const badge = p.badge
-      ? `<span class="card__badge label ${p.badge === "Nowość" ? "card__badge--terra" : ""}">${esc(p.badge)}</span>`
-      : "";
+    const soldOut = p.sizes && !Object.values(p.sizes).some(Boolean);
+    const badge = soldOut
+      ? `<span class="card__badge label card__badge--out">Wyprzedane</span>`
+      : p.badge
+        ? `<span class="card__badge label ${p.badge === "Nowość" ? "card__badge--terra" : ""}">${esc(p.badge)}</span>`
+        : "";
     const swatches = (p.colors && p.colors.length > 1 ? p.colors : [])
       .map((k) => `<span class="swatch-dot" style="background:${COLORS[k].fabric}" title="${esc(COLORS[k].label)}"></span>`)
       .join("");
