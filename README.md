@@ -1,4 +1,4 @@
-# NORTHWAY® — strona marki
+# NORTHWAY — strona marki
 
 Statyczna strona sklepu (HTML / CSS / JS, bez frameworków i bez builda) — działa na GitHub Pages.
 

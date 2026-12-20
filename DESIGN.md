@@ -1,4 +1,4 @@
-# NORTHWAY® — DESIGN.md
+# NORTHWAY — DESIGN.md
 
 Kierunek wzięty wprost z grafik na koszulkach (kolekcja NORTHBOUND / NB / 001–002,
 FIELD DIVISION / FD / 001). Strona ma wyglądać jak kolejny plakat z tej serii,
@@ -65,7 +65,7 @@ Separator w etykietach: ` / ` i ` // ` — dokładnie jak na grafikach.
 - **Wybór rozmiaru**: kwadraty 48×48, ramka `--line`; wybrany: krem; niedostępny: przekreślony.
 - **Karta produktu**: mockup na `--ink-2`, pod spodem kod (label oliwkowy), nazwa (H3), cena.
   Hover: mockup zamienia się na płaską grafikę.
-- **Nawigacja**: wordmark NORTHWAY® na środku (jak na grafikach), linki po bokach.
+- **Nawigacja**: wordmark NORTHWAY na środku (jak na grafikach), linki po bokach.
 - **Stopka**: podziałka, kody kolekcji, „KEEP NORTH.”.
 
 ## Obrazy
