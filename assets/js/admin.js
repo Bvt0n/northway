@@ -183,7 +183,7 @@
         <div class="adm-row__thumb"><img src="${esc(thumbFor(p))}" alt="" loading="lazy"></div>
         <div class="adm-row__name">
           <strong>${esc(p.name)}</strong>
-          <span>${esc(collLabel(p.collection))} · ${esc(p.fit)}</span>
+          <span>${esc(p.code || "")} · ${esc((S.collections[p.collection] || {}).name || p.collection)} · ${esc(p.fit)}</span>
           <div class="adm-flags">
             ${f === "new" ? '<span class="adm-flag adm-flag--new">Nowy — w szkicu</span>' : ""}
             ${f === "edit" ? '<span class="adm-flag adm-flag--edit">Zmieniony — w szkicu</span>' : ""}
@@ -217,9 +217,9 @@
       <td>${count(k) ? "" : `<button class="btn btn--ghost adm-btn adm-danger" type="button" data-del-coll="${esc(k)}">Usuń</button>`}</td>
     </tr>`).join("");
     const add = S.newColl ? `<tr data-coll-new>
-      <td><input class="input" data-nc="key" placeholder="NB/003" aria-label="Klucz nowej serii"></td>
-      <td><input class="input" data-nc="code" placeholder="NB / 003" aria-label="Kod nowej serii"></td>
-      <td><input class="input" data-nc="name" placeholder="Northbound" aria-label="Nazwa nowej serii"></td>
+      <td><input class="input" data-nc="key" placeholder="MT" aria-label="Skrót nowej serii"></td>
+      <td><input class="input" data-nc="code" placeholder="MT" aria-label="Kod nowej serii"></td>
+      <td><input class="input" data-nc="name" placeholder="Mountain" aria-label="Nazwa nowej serii"></td>
       <td><input class="input" data-nc="note" placeholder="opcjonalnie" aria-label="Dopisek nowej serii"></td>
       <td></td>
       <td style="white-space:nowrap"><button class="btn btn--primary adm-btn" type="button" data-nc-add>Dodaj</button> <button class="btn btn--ghost adm-btn" type="button" data-nc-cancel>×</button></td>
@@ -257,7 +257,7 @@
     const isNew = index < 0;
     const type = isNew ? opts.type : S.products[index].type;
     const p = isNew
-      ? (opts.copy ? { ...clone(opts.copy), id: "", name: `${opts.copy.name} (kopia)`, badge: "" } : {
+      ? (opts.copy ? { ...clone(opts.copy), id: "", code: opts.copy.type === type ? "" : opts.copy.code, name: `${opts.copy.name} (kopia)`, badge: "" } : {
           type, collection: Object.keys(S.collections)[0] || "", name: "", fit: FITS[type][0],
           price: type === "tee" ? 159 : 79, meta: "", badge: "Nowość", desc: "",
           sizes: Object.fromEntries((type === "tee" ? TEE_SIZES : POSTER_SIZES).map((s) => [s, 1])),
@@ -284,6 +284,16 @@
     document.documentElement.style.overflow = "";
   }
 
+  // kolejny wolny numer w serii: NB / 004 → NB / 005 (liczą się koszulki; plakat dzieli kod z koszulką)
+  function nextCode(coll, exceptId) {
+    const c = S.collections[coll];
+    if (!c) return "";
+    const prefix = (c.code || coll).split("/")[0].trim();
+    const nums = S.products.filter((p) => p.collection === coll && p.id !== exceptId)
+      .map((p) => parseInt(String(p.code || "").split("/").pop(), 10)).filter((n) => n > 0);
+    return `${prefix} / ${String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, "0")}`;
+  }
+
   function options(list, cur, labelOf = (x) => x) {
     return list.map((v) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(labelOf(v))}</option>`).join("");
   }
@@ -305,6 +315,7 @@
         <span class="label">Seria i opis</span>
         <div class="fields">
           <div class="field"><label for="e-coll">Seria *</label><select class="input" id="e-coll" name="collection">${options(Object.keys(S.collections), p.collection, collLabel)}</select></div>
+          <div class="field"><label for="e-code">Kod projektu</label><input class="input" id="e-code" name="code" value="${esc(p.code || "")}" placeholder="${esc(nextCode(p.collection))}" maxlength="16" spellcheck="false"><span class="adm-hint">Jak na nadruku, np. NB / 004. Puste = kolejny numer w serii.</span></div>
           <div class="field"><label for="e-fit">Krój / format</label><input class="input" id="e-fit" name="fit" value="${esc(p.fit)}" list="fits-${type}"><datalist id="fits-${type}">${FITS[type].map((f) => `<option value="${esc(f)}">`).join("")}</datalist></div>
           <div class="field full"><label for="e-meta">Linijka techniczna</label><input class="input" id="e-meta" name="meta" value="${esc(p.meta)}" placeholder="np. Matterhorn // 4478M"><span class="adm-hint">Mały napis nad nazwą na karcie produktu.</span></div>
           <div class="field full"><label for="e-desc">Opis</label><textarea class="textarea" id="e-desc" name="desc" maxlength="600">${esc(p.desc)}</textarea></div>
@@ -434,7 +445,7 @@
     // kolejność pól jak w pliku; nieznane pola zostają
     const known = ["id", "type", "collection", "code", "name", "fit", "price", "image", "photo", "meta", "badge", "colors", "sizes", "sizePrices", "desc", "hidden"];
     const o = {
-      id, type: ed.type, collection, code: (S.collections[collection] || {}).code || collection,
+      id, type: ed.type, collection, code: v("code").toUpperCase().replace(/\s*\/\s*/g, " / ") || nextCode(collection, ed.p.id),
       name, fit: v("fit"), price, image
     };
     if (photo) o.photo = photo;
@@ -683,7 +694,6 @@
       if (!row || !f) return;
       const k = row.dataset.coll;
       S.collections[k] = { ...S.collections[k], [f]: e.target.value.trim() };
-      if (f === "code") S.products.forEach((p) => { if (p.collection === k) p.code = S.collections[k].code; });
       renderList();
     });
 
@@ -698,6 +708,7 @@
     form.addEventListener("change", (e) => {
       if (e.target.dataset.imgFile) onImageFile(e.target);
       if (e.target.dataset.imgSelect) syncImagePreview(e.target.dataset.imgSelect);
+      if (e.target.name === "collection" && S.ed) form.elements.code.placeholder = nextCode(e.target.value, S.ed.p.id);
     });
 
     document.addEventListener("keydown", (e) => {
@@ -711,7 +722,7 @@
   function addCollection() {
     const val = (n) => $(`[data-nc="${n}"]`).value.trim();
     const key = val("key").toUpperCase().replace(/\s+/g, "");
-    if (!/^[A-Z]{1,4}\/\d{1,4}$/.test(key)) { alert("Klucz serii w formacie LITERY/NUMER, np. NB/003."); return; }
+    if (!/^[A-Z]{1,4}(\/\d{1,4})?$/.test(key)) { alert("Skrót serii to 1–4 litery, np. MT."); return; }
     if (S.collections[key]) { alert("Taka seria już istnieje."); return; }
     S.collections[key] = { name: val("name") || key, code: val("code") || key.replace("/", " / "), note: val("note") };
     S.newColl = false;

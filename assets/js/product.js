@@ -96,7 +96,7 @@
     <ul class="buy__perks">
       <li>${perkIcon('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/>')}Darmowa dostawa od ${FREE_SHIP} zł — wysyłka w 48 h</li>
       <li>${perkIcon('<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/>')}30 dni na zwrot lub wymianę rozmiaru</li>
-      <li>${crosshair(18)}Seria ${esc(p.code)} — nie wraca po wyprzedaniu</li>
+      <li>${crosshair(18)}Projekt ${esc(p.code)} — nie wraca po wyprzedaniu</li>
     </ul>
 
     <p class="buy__desc">${esc(p.desc)}</p>
@@ -257,7 +257,7 @@
     const btn = $("[data-add]");
     btn.textContent = "Wyprzedane";
     btn.disabled = true;
-    $("[data-msg]").textContent = "Ta seria się wyprzedała. Zapisz się do newslettera, żeby nie przegapić następnej.";
+    $("[data-msg]").textContent = "Ten projekt się wyprzedał. Zapisz się do newslettera, żeby nie przegapić następnego.";
   }
 
   /* ---------- Related ---------- */

@@ -5,14 +5,16 @@
   const COLL = window.NW_COLLECTIONS;
   const grid = $("[data-shop-grid]");
   const params = new URLSearchParams(location.search);
-  const state = { typ: params.get("typ") || "", kolekcja: params.get("kolekcja") || "", sort: params.get("sort") || "" };
+  // stare linki typu ?kolekcja=NB/002 prowadzą do całej serii NB
+  const collKey = (k) => (!k || COLL[k] ? k || "" : COLL[k.split("/")[0]] ? k.split("/")[0] : k);
+  const state = { typ: params.get("typ") || "", kolekcja: collKey(params.get("kolekcja")), sort: params.get("sort") || "" };
 
   // Filtry serii z katalogu (tylko serie, w których coś jest) — nowa seria z panelu pojawi się sama.
   const collGroup = $('[data-filter="kolekcja"]');
   Object.keys(COLL)
     .filter((k) => PRODUCTS.some((p) => p.collection === k))
     .forEach((k) => collGroup.insertAdjacentHTML("beforeend",
-      `<button class="chip" type="button" data-value="${k}" aria-pressed="false">${COLL[k].code}</button>`));
+      `<button class="chip" type="button" data-value="${k}" aria-pressed="false">${COLL[k].name.split(" — ")[0]}</button>`));
 
   const plural =(n) => (n === 1 ? "produkt" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "produkty" : "produktów");
 
@@ -39,8 +41,8 @@
     const title = $("[data-shop-title]");
     const kicker = $("[data-shop-kicker]");
     if (state.kolekcja && COLL[state.kolekcja]) {
-      title.textContent = COLL[state.kolekcja].code;
-      kicker.textContent = `Seria — ${COLL[state.kolekcja].name}`;
+      title.textContent = COLL[state.kolekcja].name;
+      kicker.textContent = `Seria ${COLL[state.kolekcja].code}`;
     } else if (state.typ === "tee") { title.textContent = "Koszulki"; kicker.textContent = "Heavyweight i oversized"; }
     else if (state.typ === "poster") { title.textContent = "Field Prints"; kicker.textContent = "Plakaty A3 i A2"; }
     else { title.textContent = "Sklep"; kicker.textContent = "Wszystkie serie"; }
@@ -75,7 +77,7 @@
     e.preventDefault();
     const q = new URLSearchParams(a.getAttribute("href").split("?")[1] || "");
     state.typ = q.get("typ") || "";
-    state.kolekcja = q.get("kolekcja") || "";
+    state.kolekcja = collKey(q.get("kolekcja"));
     render();
     const m = $("#mobile-menu.is-open");
     if (m) $("[data-close-menu]").click();

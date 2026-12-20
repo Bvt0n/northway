@@ -231,9 +231,10 @@
         <ul>
           <li><a href="sklep.html?typ=tee">Koszulki</a></li>
           <li><a href="sklep.html?typ=poster">Plakaty</a></li>
-          <li><a href="sklep.html?kolekcja=NB/002">NB / 002 Matterhorn</a></li>
-          <li><a href="sklep.html?kolekcja=FD/001">FD / 001 Field Division</a></li>
-          <li><a href="sklep.html?kolekcja=AR/001">AR / 001 Archive</a></li>
+          <li><a href="sklep.html?kolekcja=NB">NB · Northbound</a></li>
+          <li><a href="sklep.html?kolekcja=SY">SY · System</a></li>
+          <li><a href="sklep.html?kolekcja=FD">FD · Field Division</a></li>
+          <li><a href="sklep.html?kolekcja=AR">AR · Archive</a></li>
         </ul>
       </div>
       <div>

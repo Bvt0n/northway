@@ -6,8 +6,8 @@ window.NW_PRODUCTS = [
   {
     id: "keep-north-tee",
     type: "tee",
-    collection: "NB/001",
-    code: "NB / 001",
+    collection: "SY",
+    code: "SY / 001",
     name: "Keep North.",
     fit: "Heavyweight Tee",
     price: 159,
@@ -17,13 +17,13 @@ window.NW_PRODUCTS = [
     badge: "Bestseller",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 1, XXL: 1 },
-    desc: "Pierwszy kierunek kolekcji Northbound. Pionowa linia północy, dwie ścieżki, które ją przecinają, i jedno polecenie. Dla tych, którzy nie pytają, czy da się wyżej — tylko którędy."
+    desc: "Pierwszy projekt serii System. Pionowa linia północy, dwie ścieżki, które ją przecinają, i jedno polecenie. Dla tych, którzy nie pytają, czy da się wyżej — tylko którędy."
   },
   {
     id: "way-of-victory-ridge-tee",
     type: "tee",
-    collection: "NB/001",
-    code: "NB / 001",
+    collection: "NB",
+    code: "NB / 004",
     name: "The Way of Victory.",
     fit: "Oversized Tee",
     price: 179,
@@ -37,7 +37,7 @@ window.NW_PRODUCTS = [
   {
     id: "aurora-tee",
     type: "tee",
-    collection: "NB/001",
+    collection: "NB",
     code: "NB / 001",
     name: "Northern Lights",
     fit: "Oversized Tee",
@@ -52,7 +52,7 @@ window.NW_PRODUCTS = [
   {
     id: "archive-tee",
     type: "tee",
-    collection: "AR/001",
+    collection: "AR",
     code: "AR / 001",
     name: "Expedition Record",
     fit: "Oversized Tee",
@@ -68,7 +68,7 @@ window.NW_PRODUCTS = [
   {
     id: "matterhorn-lines-tee",
     type: "tee",
-    collection: "NB/002",
+    collection: "NB",
     code: "NB / 002",
     name: "Matterhorn Lines",
     fit: "Oversized Tee",
@@ -79,12 +79,12 @@ window.NW_PRODUCTS = [
     badge: "Nowość",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 0, XXL: 1 },
-    desc: "Północna ściana Matterhornu zbudowana z linii — od kremowego śniegu przy szczycie po rudą skałę u podstawy. Pierwsza góra serii NB / 002."
+    desc: "Północna ściana Matterhornu zbudowana z linii — od kremowego śniegu przy szczycie po rudą skałę u podstawy. Pierwsza góra serii Northbound."
   },
   {
     id: "field-recon-tee",
     type: "tee",
-    collection: "FD/001",
+    collection: "FD",
     code: "FD / 001",
     name: "Field Reconnaissance",
     fit: "Heavyweight Tee",
@@ -99,8 +99,8 @@ window.NW_PRODUCTS = [
   {
     id: "way-of-victory-tee",
     type: "tee",
-    collection: "NB/001",
-    code: "NB / 001",
+    collection: "SY",
+    code: "SY / 003",
     name: "Victory Line",
     fit: "Heavyweight Tee",
     price: 159,
@@ -114,14 +114,14 @@ window.NW_PRODUCTS = [
   {
     id: "forward-ever-tee",
     type: "tee",
-    collection: "NB/001",
-    code: "NB / 001",
+    collection: "SY",
+    code: "SY / 002",
     name: "Forward Ever.",
     fit: "Heavyweight Tee",
     price: 159,
     image: "forward-ever",
     photo: "forward-ever",
-    meta: "Backward Never // NB 01",
+    meta: "Backward Never // SY 02",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 1, XXL: 1 },
     desc: "Forward ever, backward never. Dwie linie, jeden kierunek. Projekt, który najlepiej wygląda po setnym praniu."
@@ -129,8 +129,8 @@ window.NW_PRODUCTS = [
   {
     id: "matterhorn-alpenglow-tee",
     type: "tee",
-    collection: "NB/002",
-    code: "NB / 002",
+    collection: "NB",
+    code: "NB / 003",
     name: "Alpenglow",
     fit: "Heavyweight Tee",
     price: 189,
@@ -146,7 +146,7 @@ window.NW_PRODUCTS = [
   {
     id: "aurora-print",
     type: "poster",
-    collection: "NB/001",
+    collection: "NB",
     code: "NB / 001",
     name: "Northern Lights — Field Print",
     fit: "Plakat, papier matowy 250 g",
@@ -160,7 +160,7 @@ window.NW_PRODUCTS = [
   {
     id: "archive-print",
     type: "poster",
-    collection: "AR/001",
+    collection: "AR",
     code: "AR / 001",
     name: "Expedition Record — Field Print",
     fit: "Plakat, papier matowy 250 g",
@@ -175,7 +175,7 @@ window.NW_PRODUCTS = [
   {
     id: "matterhorn-print",
     type: "poster",
-    collection: "NB/002",
+    collection: "NB",
     code: "NB / 002",
     name: "Matterhorn — Field Print",
     fit: "Plakat, papier matowy 250 g",
@@ -189,8 +189,8 @@ window.NW_PRODUCTS = [
   {
     id: "keep-north-print",
     type: "poster",
-    collection: "NB/001",
-    code: "NB / 001",
+    collection: "SY",
+    code: "SY / 001",
     name: "Keep North. — Field Print",
     fit: "Plakat, papier matowy 250 g",
     price: 79,
@@ -203,7 +203,7 @@ window.NW_PRODUCTS = [
   {
     id: "field-recon-print",
     type: "poster",
-    collection: "FD/001",
+    collection: "FD",
     code: "FD / 001",
     name: "Field Recon — Field Print",
     fit: "Plakat, papier matowy 250 g",
@@ -221,8 +221,8 @@ window.NW_COLORS = {
 };
 
 window.NW_COLLECTIONS = {
-  "NB/001": { name: "Northbound", code: "NB / 001", note: "Keep North." },
-  "NB/002": { name: "Northbound — Matterhorn", code: "NB / 002", note: "4478M" },
-  "FD/001": { name: "Field Division", code: "FD / 001", note: "Field Reconnaissance." },
-  "AR/001": { name: "Archive", code: "AR / 001", note: "Expedition Record // 01" }
+  "NB": { name: "Northbound", code: "NB", note: "Góry i kierunek północny." },
+  "SY": { name: "System", code: "SY", note: "Typografia i linia północy." },
+  "FD": { name: "Field Division", code: "FD", note: "Field Reconnaissance." },
+  "AR": { name: "Archive", code: "AR", note: "Expedition Record // 01" }
 };
