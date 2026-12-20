@@ -6,8 +6,7 @@
 
   const SHIPPING = [
     { id: "inpost", name: "Paczkomat InPost", note: "1–2 dni robocze", cost: 14.99 },
-    { id: "dpd", name: "Kurier DPD", note: "1–2 dni robocze", cost: 19.99 },
-    { id: "pickup", name: "Odbiór osobisty", note: "Termin ustalamy mailowo", cost: 0 }
+    { id: "dpd", name: "Kurier DPD", note: "1–2 dni robocze", cost: 19.99 }
   ];
   const PAYMENTS = [
     { id: "blik", name: "BLIK", note: "Kod z aplikacji bankowej" },
@@ -16,12 +15,15 @@
   ];
   const PROMOS = { KEEPNORTH: 0.1 };
 
+  // Dane z formularza przeżywają odświeżenie i powrót z karty produktu (do zamknięcia karty).
+  const saved = (() => { try { return JSON.parse(sessionStorage.getItem("nw_checkout")) || {}; } catch (e) { return {}; } })();
   const state = {
-    ship: "inpost",
-    pay: "blik",
+    ship: SHIPPING.some((s) => s.id === saved.ship) ? saved.ship : "inpost",
+    pay: saved.pay || "blik",
     promo: sessionStorage.getItem("nw_promo") || "",
-    form: {}
+    form: saved.form || {}
   };
+  const save = () => sessionStorage.setItem("nw_checkout", JSON.stringify({ ship: state.ship, pay: state.pay, form: state.form }));
 
   function calc() {
     const sub = Cart.subtotal();
@@ -56,9 +58,9 @@
     const lines = Cart.lines();
     if (!lines.length) {
       root.innerHTML = `<div class="done">
-        <p class="label">Koszyk // 0 produktów</p>
-        <p class="done__code">Pusto na szlaku.</p>
-        <p class="lead">Nie masz jeszcze nic w koszyku. Zacznij od serii NB / 001.</p>
+        <p class="label">Koszyk</p>
+        <p class="done__code">Koszyk jest pusty.</p>
+        <p class="lead">Nie masz jeszcze nic w koszyku. Od ${price(FREE_SHIP)} dostawa jest darmowa.</p>
         <div style="margin-top:32px"><a class="btn btn--primary" href="sklep.html">Przejdź do sklepu <span class="arrow">→</span></a></div>
       </div>`;
       return;
@@ -112,12 +114,12 @@
         </div>
         <p class="form-note" data-promo-msg style="margin:-8px 0 16px"></p>
         <div data-totals>${totalsHTML()}</div>
-        <button class="btn btn--primary btn--block" type="submit" style="margin-top:22px">Zamawiam i płacę <span class="arrow">→</span></button>
-        <label style="display:flex;gap:10px;margin-top:16px;font-size:13px;color:var(--cream-dim);align-items:flex-start">
+        <label style="display:flex;gap:10px;margin-top:20px;font-size:13px;color:var(--cream-dim);align-items:flex-start">
           <input type="checkbox" name="terms" required style="accent-color:var(--terra);margin-top:3px">
-          <span>Akceptuję regulamin sklepu i politykę prywatności.</span>
+          <span>Akceptuję <a href="regulamin.html" target="_blank">regulamin sklepu</a> i zapoznałem/am się z <a href="prywatnosc.html" target="_blank">polityką prywatności</a>.</span>
         </label>
         <span class="field__err" id="e-terms"></span>
+        <button class="btn btn--primary btn--block" type="submit" style="margin-top:16px">Zamawiam i płacę <span class="arrow">→</span></button>
         <p class="test-note"><b>TEST</b><span>Sklep działa w trybie testowym — zamówienie zapisze się tylko w tej przeglądarce, żadna płatność nie zostanie pobrana.</span></p>
       </aside>
     </form>`;
@@ -126,13 +128,18 @@
     bindLineControls($("[data-lines]"));
     form.addEventListener("input", (e) => {
       if (e.target.name && e.target.type !== "radio" && e.target.type !== "checkbox") {
+        // 00000 → 00-000
+        if (e.target.name === "zip" && /^\d{3,5}$/.test(e.target.value)) e.target.value = e.target.value.replace(/^(\d{2})(\d+)$/, "$1-$2");
         state.form[e.target.name] = e.target.value;
+        save();
         if (e.target.getAttribute("aria-invalid")) validateField(e.target);
       }
     });
+    // błąd pokazujemy po wyjściu z pola, nie w trakcie pisania
+    form.addEventListener("focusout", (e) => { if (RULES[e.target.name] && e.target.value.trim()) validateField(e.target); });
     form.addEventListener("change", (e) => {
-      if (e.target.name === "ship") { state.ship = e.target.value; $("[data-totals]").innerHTML = totalsHTML(); }
-      if (e.target.name === "pay") state.pay = e.target.value;
+      if (e.target.name === "ship") { state.ship = e.target.value; save(); $("[data-totals]").innerHTML = totalsHTML(); }
+      if (e.target.name === "pay") { state.pay = e.target.value; save(); }
     });
     $("[data-promo]").addEventListener("click", applyPromo);
     $("[data-promo-input]").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyPromo(); } });
@@ -149,7 +156,7 @@
       msg.textContent = `Kod ${code} aktywny: −${PROMOS[code] * 100}%.`;
       msg.className = "form-note is-ok";
     } else {
-      msg.textContent = "Ten kod nie prowadzi na północ. Sprawdź pisownię.";
+      msg.textContent = "Nie ma takiego kodu. Sprawdź pisownię.";
       msg.className = "form-note is-err";
     }
     $("[data-totals]").innerHTML = totalsHTML();
@@ -203,6 +210,7 @@
     localStorage.setItem("nw_orders", JSON.stringify(orders));
     Cart.clear();
     sessionStorage.removeItem("nw_promo");
+    sessionStorage.removeItem("nw_checkout");
 
     $$(".crumbs li").forEach((li, i) => (li.style.color = i === 4 ? "var(--cream)" : ""));
     root.innerHTML = `<div class="done">

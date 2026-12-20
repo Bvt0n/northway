@@ -33,10 +33,10 @@
     const kicker = $("[data-shop-kicker]");
     if (state.kolekcja && COLL[state.kolekcja]) {
       title.textContent = COLL[state.kolekcja].code;
-      kicker.textContent = `Seria // ${COLL[state.kolekcja].name}`;
-    } else if (state.typ === "tee") { title.textContent = "Koszulki"; kicker.textContent = "Sklep // Heavyweight & Oversized"; }
-    else if (state.typ === "poster") { title.textContent = "Field Prints"; kicker.textContent = "Sklep // Plakaty giclée"; }
-    else { title.textContent = "Sklep"; kicker.textContent = "Sklep // Wszystkie serie"; }
+      kicker.textContent = `Seria — ${COLL[state.kolekcja].name}`;
+    } else if (state.typ === "tee") { title.textContent = "Koszulki"; kicker.textContent = "Heavyweight i oversized"; }
+    else if (state.typ === "poster") { title.textContent = "Field Prints"; kicker.textContent = "Plakaty A3 i A2"; }
+    else { title.textContent = "Sklep"; kicker.textContent = "Wszystkie serie"; }
     document.title = `${title.textContent} — NORTHWAY®`;
 
     // url + nav state

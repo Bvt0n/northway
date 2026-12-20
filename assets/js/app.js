@@ -6,6 +6,8 @@
   const COLORS = window.NW_COLORS || {};
   const FREE_SHIP = 300;
   const CART_KEY = "nw_cart_v1";
+  const IG = "https://www.instagram.com/northway.apparel/";
+  const igIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>';
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -47,6 +49,7 @@
   const unitPrice = (p, size) => (p.sizePrices && p.sizePrices[size]) || p.price;
   const fromPrice = (p) => (p.sizePrices ? Math.min(...Object.values(p.sizePrices)) : p.price);
   const url = (p) => `produkt.html?id=${encodeURIComponent(p.id)}`;
+  const collName = (p) => ((window.NW_COLLECTIONS || {})[p.collection] || { name: "" }).name.split(" — ")[0];
 
   function card(p) {
     const badge = p.badge
@@ -63,7 +66,7 @@
     ${p.photo || p.type === "poster" ? `<img class="card__flat" src="assets/img/designs/${p.image}-sm.webp" alt="" loading="lazy" decoding="async">` : ""}
   </div>
   <div class="card__body">
-    <span class="label label--olive">${esc(p.code)} // ${esc(p.meta)}</span>
+    <span class="label label--olive">${esc(p.code)} · ${esc(collName(p))}</span>
     <h3 class="h3">${esc(p.name)}</h3>
     <span class="card__price">${pr}</span>
     <span class="card__fit">${esc(p.fit)}</span>
@@ -164,12 +167,10 @@
     const typ = new URLSearchParams(location.search).get("typ");
     const active = page === "shop" && typ ? `shop-${typ}` : page;
     const navLinks = NAV.map((n) => `<a href="${n.href}"${n.page === active ? ' aria-current="page"' : ""}>${n.label}</a>`).join("");
-    const tick = `<span>Darmowa dostawa od ${FREE_SHIP} zł</span><b>Northbound / NB / 002 — Matterhorn // 4478M</b><span>Zwrot do 30 dni</span><b>Keep North.</b><span>Wysyłka w 48 h</span><b>Archive / AR / 001 — Expedition Record</b>`;
-
     const h = $("#site-header");
     if (h) {
       h.outerHTML = `<a class="skip" href="#main">Przejdź do treści</a>
-<div class="announce" aria-hidden="true"><div class="announce__track label">${tick}${tick}</div></div>
+<div class="announce label"><span>Darmowa dostawa od ${FREE_SHIP} zł</span><span class="hide-s">Wysyłka w 48 h</span><span class="hide-s">30 dni na zwrot</span></div>
 <header class="header">
   <div class="wrap header__in">
     <div class="header__left">
@@ -191,12 +192,12 @@
     <button class="close-x" type="button" data-close-menu aria-label="Zamknij menu">${closeIcon}</button>
   </div>
   <nav aria-label="Menu mobilne">
-    ${NAV.map((n, i) => `<a href="${n.href}">${n.label}<small>0${i + 1}</small></a>`).join("")}
-    <a href="kontakt.html">Kontakt<small>05</small></a>
+    ${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join("")}
+    <a href="kontakt.html">Kontakt</a>
   </nav>
   <div class="mobile-menu__foot">
-    <span class="label label--olive">Northbound / NB / 001<br>Keep North.</span>
-    ${scalebar()}
+    <a class="ig-link" href="${IG}" target="_blank" rel="noopener">${igIcon}<span>@northway.apparel</span></a>
+    <a class="label label--dim" href="kontakt.html#faq">Pomoc i FAQ</a>
   </div>
 </div>
 <div class="scrim" data-close-cart></div>
@@ -218,7 +219,8 @@
     <div class="footer__top">
       <div class="footer__brand">
         <a class="wordmark" href="index.html">NORTHWAY<sup>®</sup></a>
-        <p>Odzież z kierunkiem. Projektowana w Polsce, numerowana seriami, robiona po to, żeby iść dalej.</p>
+        <p>Koszulki i plakaty projektowane w Polsce. Krótkie, numerowane serie — kiedy się kończą, nie wracają.</p>
+        <a class="ig-link" href="${IG}" target="_blank" rel="noopener">${igIcon}<span>@northway.apparel</span></a>
       </div>
       <div>
         <h4 class="label label--olive">Sklep</h4>
@@ -235,6 +237,7 @@
         <ul>
           <li><a href="kontakt.html#dostawa">Dostawa</a></li>
           <li><a href="kontakt.html#zwroty">Zwroty i wymiany</a></li>
+          <li><a href="regulamin.html#reklamacje">Reklamacje</a></li>
           <li><a href="kontakt.html#rozmiary">Tabela rozmiarów</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
@@ -243,15 +246,15 @@
         <h4 class="label label--olive">Northway</h4>
         <ul>
           <li><a href="o-marce.html">O marce</a></li>
-          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="${IG}" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="regulamin.html">Regulamin</a></li>
+          <li><a href="prywatnosc.html">Polityka prywatności</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
-      <span class="label label--dim">© ${new Date().getFullYear()} Northway® // Northbound / NB / 001</span>
-      ${scalebar("scalebar--dim")}
-      <span class="label">Keep North.</span>
+      <span class="label label--dim">© ${new Date().getFullYear()} Northway®</span>
+      <span class="label label--dim">Keep North.</span>
       ${monogram("monogram")}
     </div>
   </div>
@@ -294,7 +297,7 @@
     if (!lines.length) {
       box.innerHTML = `<div class="empty" style="padding:64px 0;text-align:left">
         <p class="h3" style="margin:0 0 10px">Koszyk jest pusty.</p>
-        <p style="margin:0 0 24px">Kierunek znasz. Wybierz sprzęt.</p>
+        <p style="margin:0 0 24px">Od ${FREE_SHIP} zł dostawa jest darmowa.</p>
         <a class="btn btn--ghost" href="sklep.html">Przejdź do sklepu <span class="arrow">→</span></a></div>`;
       foot.innerHTML = "";
       return;
@@ -353,7 +356,7 @@
         const list = JSON.parse(localStorage.getItem("nw_newsletter") || "[]");
         list.push({ email: input.value.trim(), at: new Date().toISOString() });
         localStorage.setItem("nw_newsletter", JSON.stringify(list));
-        note.textContent = "Jesteś na liście. Pierwszy o dropie NB / 003 dowiesz się Ty.";
+        note.textContent = "Zapisane. Napiszemy przed następną serią.";
         note.className = "form-note is-ok";
         form.reset();
       });
@@ -617,7 +620,7 @@
     if (!el) return;
     const list = PRODUCTS.filter((p) => p.type === "tee" && p.photo);
     const track = $("[data-lookbook-track]", el);
-    track.innerHTML = list.map((p, i) => `
+    track.innerHTML = list.map((p) => `
       <figure class="look__item">
         <button class="look__btn" type="button" data-zoom="look"
           data-src="assets/img/mockups/${p.photo}.webp" data-full="${fullSrc(p)}" data-thumb="assets/img/mockups/${p.photo}-sm.webp"
@@ -626,7 +629,10 @@
           <img class="shot shot--photo" src="assets/img/mockups/${p.photo}-sm.webp" srcset="assets/img/mockups/${p.photo}-sm.webp 600w, assets/img/mockups/${p.photo}.webp 1200w" sizes="(max-width: 700px) 78vw, 30vw" alt="${esc(p.name)} — koszulka" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')">
           <span class="look__zoom" aria-hidden="true">${zoomIcon}</span>
         </button>
-        <figcaption><span class="label label--dim">${String(i + 1).padStart(2, "0")} — ${esc(p.code)}</span><a class="look__name" href="${url(p)}">${esc(p.name)}</a></figcaption>
+        <figcaption>
+          <a class="look__name" href="${url(p)}"><span class="label label--olive">${esc(p.code)} · ${esc(p.fit)}</span><span>${esc(p.name)}</span></a>
+          <span class="look__price">${price(p.price)}</span>
+        </figcaption>
       </figure>`).join("");
     const step = () => Math.max(260, track.clientWidth * 0.8);
     el.addEventListener("click", (e) => {
@@ -641,6 +647,22 @@
     track.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
     sync();
+  }
+  // Wszystkie grafiki nadruków (strona „O marce”) — klik = pełny ekran.
+  function renderDesigns() {
+    const el = $("[data-designs]");
+    if (!el) return;
+    const list = PRODUCTS.filter((p) => p.type === "tee");
+    el.innerHTML = list.map((p) => `
+      <figure class="design">
+        <button class="design__btn" type="button" data-zoom="designs"
+          data-src="assets/img/designs/${p.image}.webp" data-thumb="assets/img/designs/${p.image}-sm.webp"
+          data-alt="Grafika ${esc(p.name)}" data-label="${esc(p.code)} // ${esc(p.name)}" data-href="${url(p)}"
+          aria-label="Powiększ grafikę: ${esc(p.name)}">
+          <img src="assets/img/designs/${p.image}-sm.webp" alt="Grafika ${esc(p.name)}" loading="lazy" decoding="async">
+        </button>
+        <figcaption class="label"><span class="label--olive">${esc(p.code)}</span> ${esc(p.name)}</figcaption>
+      </figure>`).join("");
   }
   const zoomIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>';
 
@@ -679,6 +701,7 @@
     });
 
     renderLookbook();
+    renderDesigns();
     bindZoomables();
     bindSignup();
     observeReveals();

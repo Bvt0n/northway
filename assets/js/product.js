@@ -114,7 +114,7 @@
       </details>
       <details>
         <summary>Dostawa i zwroty</summary>
-        <div class="acc__body"><ul><li>Paczkomat InPost — 14,99 zł</li><li>Kurier DPD — 19,99 zł</li><li>Darmowa dostawa od ${FREE_SHIP} zł</li><li>Zwrot do 30 dni od doręczenia</li></ul></div>
+        <div class="acc__body"><ul><li>Paczkomat InPost — 14,99 zł, kurier DPD — 19,99 zł</li><li>Darmowa dostawa od ${FREE_SHIP} zł, wysyłka w ciągu 48 h</li><li>30 dni na zwrot bez podania przyczyny (ustawowo 14)</li><li>2 lata odpowiedzialności za wady — <a href="regulamin.html#reklamacje">reklamacje</a></li></ul></div>
       </details>
     </div>
   </div>`;
