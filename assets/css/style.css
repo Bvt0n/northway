@@ -254,6 +254,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   background: var(--ink); color: var(--cream); padding: 5px 9px;
 }
 .card__badge--terra { background: var(--terra); color: var(--ink); }
+.card__badge--out { background: var(--ink-3); color: var(--cream-dim); }
 .card__body { padding-top: 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; }
 .card__body .label { grid-column: 1 / -1; }
 .card__price { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
