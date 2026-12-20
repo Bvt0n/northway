@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel — NORTHWAY</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/admin.css?v=7">
+</head>
+<body class="adm">
+  <!-- Logowanie -->
+  <section class="adm-login" data-view="login">
+    <div class="adm-login__box">
+      <p class="label label--olive">Northway // Panel</p>
+      <h1 class="h2">Zaloguj się</h1>
+      <p class="adm-muted">Panel zapisuje zmiany prosto do repozytorium strony na GitHubie. Logujesz się tokenem dostępu, który działa tylko dla tego repozytorium.</p>
+      <form data-login novalidate>
+        <div class="field">
+          <label for="tok">Token GitHub</label>
+          <input class="input" id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+        </div>
+        <label class="adm-check"><input type="checkbox" data-remember> Zapamiętaj na tym urządzeniu</label>
+        <button class="btn btn--primary btn--block" type="submit">Zaloguj</button>
+        <p class="form-note" data-login-msg aria-live="polite"></p>
+      </form>
+      <button class="btn btn--ghost btn--block" type="button" data-demo hidden>Tryb demo — pliki lokalne, bez zapisu</button>
+      <details class="adm-help">
+        <summary>Jak zrobić token (raz, ok. 2 minuty)</summary>
+        <ol>
+          <li>Otwórz <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine‑grained token</a> (musisz być zalogowany).</li>
+          <li><b>Token name:</b> np. „Northway panel”. <b>Expiration:</b> np. 90 dni.</li>
+          <li><b>Repository access:</b> „Only select repositories” → wybierz <b>northway</b>.</li>
+          <li><b>Permissions → Repository permissions → Contents:</b> „Read and write”. Nic więcej nie zaznaczaj.</li>
+          <li>Kliknij <b>Generate token</b>, skopiuj go i wklej powyżej.</li>
+        </ol>
+        <p>Token zostaje tylko w tej przeglądarce. Nikomu go nie wysyłaj; gdyby wyciekł, usuń go na GitHubie w Settings → Developer settings.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Panel -->
+  <div class="adm-app" data-view="app" hidden>
+    <header class="adm-bar">
+      <div class="adm-bar__brand"><span class="wordmark">NORTHWAY</span><span class="label label--olive">Panel</span><span class="adm-tag" data-mode hidden>DEMO</span></div>
+      <div class="adm-bar__status" data-status aria-live="polite">Brak zmian</div>
+      <div class="adm-bar__actions">
+        <a class="link" href="index.html" target="_blank" rel="noopener">Sklep <span>↗</span></a>
+        <button class="btn btn--ghost adm-btn" type="button" data-discard disabled>Odrzuć</button>
+        <button class="btn btn--primary adm-btn" type="button" data-publish disabled>Opublikuj</button>
+        <button class="adm-icon" type="button" data-logout aria-label="Wyloguj" title="Wyloguj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <section class="adm-sec">
+        <div class="adm-sec__head">
+          <div>
+            <p class="label label--olive">Katalog</p>
+            <h2 class="h3 adm-h">Produkty <span class="adm-muted" data-count></span></h2>
+          </div>
+          <div class="adm-tools">
+            <div class="chips" role="group" aria-label="Typ" data-type-filter>
+              <button class="chip" type="button" data-value="" aria-pressed="true">Wszystko</button>
+              <button class="chip" type="button" data-value="tee" aria-pressed="false">Koszulki</button>
+              <button class="chip" type="button" data-value="poster" aria-pressed="false">Plakaty</button>
+            </div>
+            <input class="input adm-search" type="search" placeholder="Szukaj…" data-search aria-label="Szukaj produktu">
+            <button class="btn btn--primary adm-btn" type="button" data-new="tee">+ Koszulka</button>
+            <button class="btn btn--ghost adm-btn" type="button" data-new="poster">+ Plakat</button>
+          </div>
+        </div>
+        <div class="adm-list" data-list></div>
+        <p class="adm-muted adm-note">Kolejność na liście = kolejność „Polecane” w sklepie. Strzałkami przesuwasz produkt w górę i w dół.</p>
+      </section>
+
+      <section class="adm-sec">
+        <div class="adm-sec__head">
+          <div>
+            <p class="label label--olive">Serie</p>
+            <h2 class="h3 adm-h">Kolekcje</h2>
+          </div>
+          <button class="btn btn--ghost adm-btn" type="button" data-new-coll>+ Nowa seria</button>
+        </div>
+        <table class="table adm-colls">
+          <thead><tr><th>Klucz</th><th>Kod na stronie</th><th>Nazwa</th><th>Dopisek</th><th>Produkty</th><th></th></tr></thead>
+          <tbody data-colls></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edytor produktu -->
+  <div class="adm-scrim" data-close-editor hidden></div>
+  <aside class="adm-editor" data-editor aria-label="Edycja produktu" hidden>
+    <form data-form novalidate>
+      <div class="adm-editor__head">
+        <div><p class="label label--olive" data-ed-kicker>Nowy produkt</p><h2 class="h3 adm-h" data-ed-title>Koszulka</h2></div>
+        <button class="adm-icon" type="button" data-close-editor aria-label="Zamknij"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button>
+      </div>
+      <div class="adm-editor__body" data-ed-body></div>
+      <div class="adm-editor__foot">
+        <button class="btn btn--ghost adm-btn adm-danger" type="button" data-delete hidden>Usuń produkt</button>
+        <span class="adm-spacer"></span>
+        <button class="btn btn--ghost adm-btn" type="button" data-close-editor>Anuluj</button>
+        <button class="btn btn--primary adm-btn" type="submit">Zapisz w szkicu</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Publikacja -->
+  <dialog class="adm-dialog" data-pub-dialog>
+    <form method="dialog" data-pub-form>
+      <p class="label label--olive">Publikacja</p>
+      <h2 class="h3 adm-h">Wyślij zmiany na stronę</h2>
+      <ul class="adm-changes" data-changes></ul>
+      <div class="field" style="margin-top:16px">
+        <label for="pub-msg">Opis zmiany (widoczny w historii GitHuba)</label>
+        <input class="input" id="pub-msg" data-pub-msg maxlength="120">
+      </div>
+      <p class="adm-muted" style="margin:12px 0 0">Strona odświeży się po ok. 1 minucie. Stali odwiedzający mogą widzieć starą wersję do 10 minut.</p>
+      <p class="form-note" data-pub-note aria-live="polite"></p>
+      <pre class="adm-pre" data-pub-preview hidden></pre>
+      <div class="adm-dialog__foot">
+        <button class="btn btn--ghost adm-btn" value="cancel" formnovalidate>Anuluj</button>
+        <button class="btn btn--primary adm-btn" type="button" data-pub-go>Opublikuj</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/admin.js?v=7"></script>
+</body>
+</html>
