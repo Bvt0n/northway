@@ -25,7 +25,7 @@
     view: "mock"
   };
 
-  document.title = `${p.name} — NORTHWAY®`;
+  document.title = `${p.name} — NORTHWAY`;
   const md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute("content", `${p.name} — ${p.fit}. ${p.desc}`);
   $("[data-crumbs]").insertAdjacentHTML("beforeend", `<span>/</span><span aria-current="page">${esc(p.name)}</span>`);

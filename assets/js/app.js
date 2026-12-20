@@ -177,7 +177,7 @@
       <button class="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
       <nav class="nav" aria-label="Główna">${navLinks}</nav>
     </div>
-    <a class="wordmark" href="index.html" aria-label="NORTHWAY — strona główna">NORTHWAY<sup>®</sup></a>
+    <a class="wordmark" href="index.html" aria-label="NORTHWAY — strona główna">NORTHWAY</a>
     <div class="nav nav--right">
       <a class="hide-m" href="kontakt.html"${page === "contact" ? ' aria-current="page"' : ""}>Kontakt</a>
       <button class="cart-btn" type="button" data-open-cart aria-label="Koszyk">
@@ -218,7 +218,7 @@
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="wordmark" href="index.html">NORTHWAY<sup>®</sup></a>
+        <a class="wordmark" href="index.html">NORTHWAY</a>
         <p>Koszulki i plakaty projektowane w Polsce. Krótkie, numerowane serie — kiedy się kończą, nie wracają.</p>
         <a class="ig-link" href="${IG}" target="_blank" rel="noopener">${igIcon}<span>@northway.apparel</span></a>
       </div>
@@ -253,7 +253,7 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span class="label label--dim">© ${new Date().getFullYear()} Northway®</span>
+      <span class="label label--dim">© ${new Date().getFullYear()} Northway</span>
       <span class="label label--dim">Keep North.</span>
       ${monogram("monogram")}
     </div>

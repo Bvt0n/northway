@@ -37,7 +37,7 @@
     } else if (state.typ === "tee") { title.textContent = "Koszulki"; kicker.textContent = "Heavyweight i oversized"; }
     else if (state.typ === "poster") { title.textContent = "Field Prints"; kicker.textContent = "Plakaty A3 i A2"; }
     else { title.textContent = "Sklep"; kicker.textContent = "Wszystkie serie"; }
-    document.title = `${title.textContent} — NORTHWAY®`;
+    document.title = `${title.textContent} — NORTHWAY`;
 
     // url + nav state
     const q = new URLSearchParams();
