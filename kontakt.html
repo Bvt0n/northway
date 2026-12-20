@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-page="contact">
   <div id="site-header"></div>
@@ -19,10 +19,10 @@
     <header class="page-head">
       <div class="wrap page-head__row">
         <div>
-          <p class="label label--olive">Kontakt // Sygnał</p>
-          <h1 class="h1">Nadaj<br>sygnał.</h1>
+          <p class="label label--olive">Kontakt</p>
+          <h1 class="h1">Napisz<br>do nas.</h1>
         </div>
-        <p class="lead" style="max-width:38ch">Pytanie o rozmiar, zamówienie albo współpracę? Odpisujemy w ciągu jednego dnia roboczego.</p>
+        <p class="lead" style="max-width:38ch">Pytanie o rozmiar, zamówienie albo współpracę? Odpisujemy w ciągu jednego dnia roboczego. Najszybciej złapiesz nas na Instagramie.</p>
       </div>
     </header>
 
@@ -31,13 +31,10 @@
         <div class="contact__info">
           <dl>
             <div><dt class="label label--olive">E‑mail</dt><dd><a class="link" style="font-size:16px;letter-spacing:0;text-transform:none" href="mailto:kontakt@northway.pl">kontakt@northway.pl</a></dd></div>
-            <div><dt class="label label--olive">Instagram</dt><dd>@northway</dd></div>
+            <div><dt class="label label--olive">Instagram</dt><dd><a class="link" style="font-size:16px;letter-spacing:0;text-transform:none" href="https://www.instagram.com/northway.apparel/" target="_blank" rel="noopener">@northway.apparel</a></dd></div>
             <div><dt class="label label--olive">Godziny</dt><dd>Pon–Pt, 9:00–17:00</dd></div>
           </dl>
-          <div style="margin-top:48px">
-            <svg class="scalebar" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true"><path d="M1 2v18M1 11h318M319 2v18M80 6v10M160 6v10M240 6v10" stroke="currentColor" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
-            <p class="label label--dim" style="margin-top:14px">Sector 01 // Northern Survey</p>
-          </div>
+          <p class="fine" style="margin-top:40px">Zwroty, reklamacje i dane sprzedawcy znajdziesz w <a href="regulamin.html">regulaminie</a>.</p>
         </div>
 
         <form data-contact novalidate>
@@ -55,6 +52,7 @@
             <button class="btn btn--primary" type="submit">Wyślij wiadomość <span class="arrow">→</span></button>
             <p class="form-note" data-contact-note aria-live="polite" style="margin:0"></p>
           </div>
+          <p class="fine">Twoje dane wykorzystamy tylko do odpowiedzi na wiadomość. Więcej w <a href="prywatnosc.html">polityce prywatności</a>.</p>
         </form>
       </div>
     </section>
@@ -62,7 +60,7 @@
     <section class="section" aria-labelledby="faq">
       <div class="wrap contact">
         <div>
-          <p class="label label--olive">Pomoc // FAQ</p>
+          <p class="label label--olive">FAQ</p>
           <h2 class="h2" id="faq" style="margin-top:16px">Zanim<br>zapytasz</h2>
         </div>
         <div class="acc faq" style="margin-top:0">
@@ -72,7 +70,11 @@
           </details>
           <details id="zwroty">
             <summary>Jak zwrócić lub wymienić produkt?</summary>
-            <div class="acc__body"><p>Masz 30 dni od doręczenia. Napisz na kontakt@northway.pl z numerem zamówienia — odeślemy etykietę zwrotną. Wymiana rozmiaru jest bezpłatna, jeśli produkt jest dostępny.</p></div>
+            <div class="acc__body"><p>Masz 30 dni od doręczenia (ustawa daje 14 — my wydłużamy do 30). Napisz na kontakt@northway.pl z numerem zamówienia albo wypełnij <a href="regulamin.html#formularz">formularz odstąpienia</a>, a potem odeślij paczkę. Pieniądze zwracamy w ciągu 14 dni tą samą metodą płatności. Koszt odesłania zwrotu pokrywasz Ty; przy wymianie rozmiaru wysyłkę nowej sztuki opłacamy my.</p></div>
+          </details>
+          <details id="reklamacje">
+            <summary>Coś jest nie tak z produktem — jak złożyć reklamację?</summary>
+            <div class="acc__body"><p>Odpowiadamy za wady przez 2 lata od doręczenia. Napisz na kontakt@northway.pl: numer zamówienia, co jest nie tak (najlepiej ze zdjęciem) i czego oczekujesz — naprawy, wymiany, obniżki ceny albo zwrotu pieniędzy. Odpowiemy w ciągu 14 dni. Koszty odesłania wadliwego produktu pokrywamy my. Szczegóły w <a href="regulamin.html#reklamacje">regulaminie</a>.</p></div>
           </details>
           <details id="rozmiary">
             <summary>Tabela rozmiarów</summary>
@@ -104,8 +106,8 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/products.js?v=4"></script>
-  <script src="assets/js/app.js?v=4"></script>
+  <script src="assets/js/products.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
   <script>
     (function () {
       var form = document.querySelector("[data-contact]");
@@ -127,7 +129,7 @@
         var list = JSON.parse(localStorage.getItem("nw_messages") || "[]");
         list.push({ name: form.elements.name.value, email: form.elements.email.value, topic: form.elements.topic.value, msg: form.elements.msg.value, at: new Date().toISOString() });
         localStorage.setItem("nw_messages", JSON.stringify(list));
-        note.textContent = "Sygnał odebrany. Wersja testowa — wiadomość zapisana lokalnie.";
+        note.textContent = "Dzięki, wiadomość zapisana. (Tryb testowy — nic nie zostało wysłane.)";
         note.className = "form-note is-ok";
         form.reset();
       });

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <link rel="preload" as="image" href="assets/img/brand/aurora.webp">
 </head>
 <body data-page="home">
@@ -32,53 +32,41 @@
           <path d="M84 96 L100 58 L116 96" stroke="#F7EFDC" stroke-width="2.5" fill="none" class="fade-up fade-up--3"/>
           <path class="draw draw--2" style="--len:800" d="M64 210 C64 320 150 350 134 470 S56 640 92 790" stroke="#81895A" stroke-width="3" fill="none"/>
           <path class="draw draw--3" style="--len:400" d="M100 360 C150 410 146 470 74 548" stroke="#D36536" stroke-width="2.5" fill="none"/>
-          <text x="114" y="184" fill="#9AA36D" font-size="12" letter-spacing="1" font-family="Archivo, sans-serif">000° N</text>
-          <text x="114" y="836" fill="#9AA36D" font-size="12" letter-spacing="1" font-family="Archivo, sans-serif">NB // 01</text>
         </svg>
       </div>
 
       <div class="wrap hero__grid">
-        <div class="hero__meta label">
-          <span>Field Directive // NB-001 // 66°33′N</span>
-          <span class="hide-s">True North // Elevation 2400M</span>
-          <span class="hide-s">Sector 01 // Northern Survey</span>
-        </div>
-
         <div class="hero__main">
-          <p class="label label--olive fade-up fade-up--1">Northbound / NB / 001 — Drop 01</p>
+          <p class="label label--olive fade-up fade-up--1">Drop 01 — dostępny teraz</p>
           <h1 class="display fade-up fade-up--2" id="hero-title">Keep<br>North.</h1>
-          <p class="lead fade-up fade-up--3">Odzież dla tych, którzy wybierają trudniejszą drogę — i idą nią dalej. Ciężka bawełna, nadruki z map i gór, serie, które nie wracają.</p>
+          <p class="lead fade-up fade-up--3">Koszulki z ciężkiej bawełny z grafikami gór, zórz i map. Projektujemy w Polsce i drukujemy krótkie, numerowane serie.</p>
           <div class="hero__ctas fade-up fade-up--4">
             <a class="btn btn--primary" href="sklep.html">Zobacz kolekcję <span class="arrow">→</span></a>
-            <a class="btn btn--ghost" href="o-marce.html">Manifest</a>
-          </div>
-        </div>
-
-        <div class="hero__foot">
-          <span class="label">Northbound / NB / 001<br>Field Edition</span>
-          <div class="hero__foot-right">
-            <svg class="scalebar" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true"><path d="M1 2v18M1 11h318M319 2v18M80 6v10M160 6v10M240 6v10" stroke="currentColor" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
-            <svg class="monogram" viewBox="0 0 1085.22 670.97" fill="currentColor" aria-hidden="true"><path d="M0 177.67h115.4l218.8 285.77V293.75h111.12v377.22h-94.14L113.62 359.63v311.34H0Z"/><path d="M538.79 0 748.5 251.33H596.12v252.53l148.69-204.88h42.38l123.35 216.38 60.65-337.69h114.03l-88.25 493.3H872.02L757.77 466.64 610.18 670.97H481.46V251.33H329.09Z"/></svg>
+            <a class="btn btn--ghost" href="o-marce.html">O marce</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- NB/001 -->
-    <section class="section" aria-labelledby="nb001">
+    <!-- KOSZULKI — zdjęcia, klik = pełny ekran z zoomem -->
+    <section class="section look" aria-labelledby="look" data-lookbook>
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="label label--olive">Drop 01 // NB · AR · FD</p>
-            <h2 class="h2" id="nb001">Teraz w terenie</h2>
+            <p class="label label--olive">Drop 01</p>
+            <h2 class="h2" id="look">Koszulki</h2>
           </div>
           <div class="section-head__aside">
-            <p class="lead" style="text-align:right;max-width:34ch">Ciężka bawełna, vintage black, duże nadruki na plecach.</p>
-            <a class="link" href="sklep.html?typ=tee">Wszystkie koszulki <span>→</span></a>
+            <p class="lead look__lead">Kliknij zdjęcie, żeby obejrzeć nadruk z bliska.</p>
+            <div class="look__nav">
+              <a class="link" href="sklep.html?typ=tee">Wszystkie <span>→</span></a>
+              <button class="look__arrow" type="button" data-look-go="-1" aria-label="Przewiń w lewo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+              <button class="look__arrow" type="button" data-look-go="1" aria-label="Przewiń w prawo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+            </div>
           </div>
         </div>
-        <div class="grid" data-products="ids:keep-north-tee,way-of-victory-ridge-tee,aurora-tee,archive-tee"></div>
       </div>
+      <div class="look__track" data-lookbook-track></div>
     </section>
 
     <!-- NB/002 FEATURE -->
@@ -115,7 +103,7 @@
         </svg>
       </div>
       <div class="wrap manifest__type">
-        <p class="label label--olive reveal">Field Directive // Manifest</p>
+        <p class="label label--olive reveal">Manifest</p>
         <h2 class="h1 reveal" id="manifest" style="margin-top:20px">Forward ever.<br>Backward never.</h2>
 
         <div class="principles">
@@ -136,26 +124,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- FIELD LOG — zdjęcia koszulek, klik = pełny ekran z zoomem -->
-    <section class="section look" aria-labelledby="look" data-lookbook>
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="label label--olive">Field Log // Zapis z terenu</p>
-            <h2 class="h2" id="look">Z bliska</h2>
-          </div>
-          <div class="section-head__aside">
-            <p class="lead look__lead">Kliknij zdjęcie, żeby obejrzeć nadruk z bliska — każdą kreskę, każdy znacznik.</p>
-            <div class="look__nav">
-              <button class="look__arrow" type="button" data-look-go="-1" aria-label="Przewiń w lewo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
-              <button class="look__arrow" type="button" data-look-go="1" aria-label="Przewiń w prawo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="look__track" data-lookbook-track></div>
     </section>
 
     <!-- FIELD DIVISION -->
@@ -180,7 +148,7 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="label label--olive">Na ścianę // Giclée 250 g</p>
+            <p class="label label--olive">Plakaty A3 i A2</p>
             <h2 class="h2" id="prints">Field Prints</h2>
           </div>
           <div class="section-head__aside">
@@ -195,24 +163,25 @@
     <section class="section" aria-labelledby="signup">
       <div class="wrap signup">
         <div>
-          <p class="label label--olive">Następny drop // NB / 003</p>
-          <h2 class="h2" id="signup" style="margin-top:16px">Dołącz do<br>ekspedycji.</h2>
+          <p class="label label--olive">Newsletter</p>
+          <h2 class="h2" id="signup" style="margin-top:16px">Pierwszy<br>przy dropie.</h2>
         </div>
         <form data-signup novalidate>
-          <p class="lead" style="margin:0 0 24px">Jeden mail przed każdą nową serią. Bez spamu, bez „ostatnich godzin promocji”.</p>
+          <p class="lead" style="margin:0 0 24px">Jeden mail przed każdą nową serią. Bez spamu i bez „ostatnich godzin promocji”.</p>
           <label class="sr-only" for="nl-email">Adres e‑mail</label>
           <div class="field-row">
             <input id="nl-email" type="email" placeholder="twoj@email.pl" autocomplete="email" required>
             <button class="btn btn--primary" type="submit">Zapisz się</button>
           </div>
           <p class="form-note" aria-live="polite"></p>
+          <p class="fine">Zapisując się, zgadzasz się na otrzymywanie newslettera Northway. Wypiszesz się jednym kliknięciem w każdym mailu. Szczegóły w <a href="prywatnosc.html">polityce prywatności</a>.</p>
         </form>
       </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/products.js?v=4"></script>
-  <script src="assets/js/app.js?v=4"></script>
+  <script src="assets/js/products.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
 </body>
 </html>
