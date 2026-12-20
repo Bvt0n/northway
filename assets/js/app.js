@@ -380,7 +380,7 @@
     let el, stage, img, items = [], idx = 0, lastFocus = null;
     let s = 1, tx = 0, ty = 0;
     const ptrs = new Map();
-    let gesture = null, lastTap = { t: 0, x: 0, y: 0 }, hideTimer = 0;
+    let gesture = null, hideTimer = 0;
 
     function build() {
       el = document.createElement("div");
@@ -406,7 +406,7 @@
         <div class="lb__foot">
           <div class="lb__thumbs" data-lb-thumbs></div>
           <a class="link lb__link" data-lb-link hidden>Zobacz produkt <span>→</span></a>
-          <span class="label label--dim lb__hint">Scroll lub szczypnięcie — zoom · 2× klik — przybliż · przeciągnij — przesuń</span>
+          <span class="label label--dim lb__hint">Klik — przybliż / oddal · scroll lub szczypnięcie — zoom · przeciągnij — przesuń</span>
         </div>`;
       document.body.appendChild(el);
       stage = $("[data-lb-stage]", el);
@@ -515,19 +515,13 @@
         return apply(true);
       }
       if (g.moved) return;
-      // tap / klik
-      const now = Date.now();
-      const c = local(e);
+      // jedno kliknięcie: przybliża w tym miejscu, a przy przybliżeniu wraca do całości
+      if (s > 1.01) return reset(true);
       // przy setPointerCapture celem jest zawsze scena, więc sprawdzamy położenie kursora
       const ir = img.getBoundingClientRect();
       const onImg = e.clientX >= ir.left && e.clientX <= ir.right && e.clientY >= ir.top && e.clientY <= ir.bottom;
-      if (now - lastTap.t < 320 && Math.hypot(c.x - lastTap.x, c.y - lastTap.y) < 30) {
-        lastTap.t = 0;
-        if (s > 1.01) reset(true); else zoomAt(2.5, c.x, c.y, true);
-        return;
-      }
-      lastTap = { t: now, x: c.x, y: c.y };
-      if (!onImg && s <= 1.01) close();
+      if (onImg) zoomAt(2.5, local(e).x, local(e).y, true);
+      else close();
     }
 
     function show(i) {
