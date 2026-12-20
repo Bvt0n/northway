@@ -47,7 +47,7 @@
            const add = /oversized/i.test(p.fit) ? 4 : 0;
            return `<tr><td>${s}</td><td>${w + add} cm</td><td>${l + (add ? 2 : 0)} cm</td></tr>`;
          }).join("")}
-       </tbody></table><p style="margin:12px 0 0">Wymiary na płasko. ${/oversized/i.test(p.fit) ? "Krój oversized — jeśli wolisz klasycznie, weź rozmiar mniej." : "Krój regularny, prosty."}</p>`
+       </tbody></table><p style="margin:12px 0 0">Wymiary na płasko. ${/oversized/i.test(p.fit) ? "Krój oversized. Jeśli wolisz klasyczny, weź rozmiar mniej." : "Krój regularny, prosty."}</p>`
     : `<table class="table"><thead><tr><th>Format</th><th>Wymiary</th><th>Cena</th></tr></thead><tbody>
        <tr><td>A3</td><td>297 × 420 mm</td><td>${price(p.sizePrices.A3)}</td></tr>
        <tr><td>A2</td><td>420 × 594 mm</td><td>${price(p.sizePrices.A2)}</td></tr></tbody></table>`;
@@ -63,7 +63,7 @@
   <div class="buy">
     <p class="label label--olive"><span>${esc(p.code)}</span><span>//</span><span>${esc(p.meta)}</span></p>
     <h1 class="h1" style="font-size:clamp(36px,4.4vw,64px)">${esc(p.name)}</h1>
-    <p class="buy__fit">${esc(p.fit)}${isTee ? ` — ${COLORS[state.color].label}, 100% bawełna, 240 g/m²` : ""}</p>
+    <p class="buy__fit">${esc(p.fit)}${isTee ? `, ${COLORS[state.color].label}, 100% bawełna, 240 g/m²` : ""}</p>
     <p class="buy__price" data-price>${price(p.sizePrices ? Math.min(...Object.values(p.sizePrices)) : p.price)}</p>
 
     ${multiColor ? `<div class="buy__group">
@@ -94,9 +94,9 @@
     <p class="buy__msg" data-msg aria-live="polite"></p>
 
     <ul class="buy__perks">
-      <li>${perkIcon('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/>')}Darmowa dostawa od ${FREE_SHIP} zł — wysyłka w 2 dni robocze</li>
+      <li>${perkIcon('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/>')}Darmowa dostawa od ${FREE_SHIP} zł, wysyłka w 2 dni robocze</li>
       <li>${perkIcon('<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/>')}30 dni na zwrot lub wymianę rozmiaru</li>
-      <li>${crosshair(18)}Projekt ${esc(p.code)} — nie wraca po wyprzedaniu</li>
+      <li>${crosshair(18)}Projekt ${esc(p.code)} nie wraca po wyprzedaniu</li>
     </ul>
 
     <p class="buy__desc">${esc(p.desc)}</p>
@@ -114,7 +114,7 @@
       </details>
       <details>
         <summary>Dostawa i zwroty</summary>
-        <div class="acc__body"><ul><li>Paczkomat InPost — 14,99 zł, kurier DPD — 19,99 zł</li><li>Darmowa dostawa od ${FREE_SHIP} zł, wysyłka w ciągu 2 dni roboczych</li><li>30 dni na zwrot bez podania przyczyny (ustawowo 14)</li><li>2 lata odpowiedzialności za wady — <a href="regulamin.html#reklamacje">reklamacje</a></li></ul></div>
+        <div class="acc__body"><ul><li>Paczkomat InPost: 14,99 zł, kurier DPD: 19,99 zł</li><li>Darmowa dostawa od ${FREE_SHIP} zł, wysyłka w ciągu 2 dni roboczych</li><li>30 dni na zwrot bez podania przyczyny (ustawowo 14)</li><li>2 lata odpowiedzialności za wady, szczegóły w <a href="regulamin.html#reklamacje">regulaminie</a></li></ul></div>
       </details>
     </div>
   </div>`;

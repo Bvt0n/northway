@@ -223,7 +223,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         <a class="wordmark" href="index.html">NORTHWAY</a>
-        <p>Koszulki i plakaty projektowane w Polsce. Krótkie, numerowane serie — kiedy się kończą, nie wracają.</p>
+        <p>Koszulki i plakaty projektowane w Polsce. Krótkie, numerowane serie, które po wyprzedaniu nie wracają.</p>
         <a class="ig-link" href="${IG}" target="_blank" rel="noopener">${igIcon}<span>@northway.apparel</span></a>
       </div>
       <div>
@@ -406,7 +406,7 @@
         <div class="lb__foot">
           <div class="lb__thumbs" data-lb-thumbs></div>
           <a class="link lb__link" data-lb-link hidden>Zobacz produkt <span>→</span></a>
-          <span class="label label--dim lb__hint">Klik — przybliż / oddal · scroll lub szczypnięcie — zoom · przeciągnij — przesuń</span>
+          <span class="label label--dim lb__hint">Klik: przybliż / oddal · scroll lub szczypnięcie: zoom · przeciągnij: przesuń</span>
         </div>`;
       document.body.appendChild(el);
       stage = $("[data-lb-stage]", el);

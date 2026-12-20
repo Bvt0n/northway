@@ -121,7 +121,7 @@
         </label>
         <span class="field__err" id="e-terms"></span>
         <button class="btn btn--primary btn--block" type="submit" style="margin-top:16px">Zamawiam i płacę <span class="arrow">→</span></button>
-        <p class="test-note"><b>TEST</b><span>Sklep działa w trybie testowym — zamówienie zapisze się tylko w tej przeglądarce, żadna płatność nie zostanie pobrana.</span></p>
+        <p class="test-note"><b>TEST</b><span>Sklep działa w trybie testowym. Zamówienie zapisze się tylko w tej przeglądarce i żadna płatność nie zostanie pobrana.</span></p>
       </aside>
     </form>`;
 
@@ -220,7 +220,7 @@
       <p class="label">Zamówienie przyjęte // ${new Date().toLocaleDateString("pl-PL")}</p>
       <p class="done__code">${order.no}</p>
       <p class="lead">Dzięki, ${esc(order.customer.first || "")}. Potwierdzenie wyślemy na <strong style="color:var(--cream)">${esc(order.customer.email)}</strong>. Do zapłaty: ${price(t.total)}.</p>
-      <p class="test-note" style="max-width:520px"><b>TEST</b><span>To zamówienie testowe — zapisane lokalnie w przeglądarce, nic nie zostało wysłane ani pobrane.</span></p>
+      <p class="test-note" style="max-width:520px"><b>TEST</b><span>To zamówienie testowe: zostało zapisane tylko w tej przeglądarce, nic nie wysłaliśmy i nic nie pobraliśmy.</span></p>
       <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn--primary" href="sklep.html">Wróć do sklepu <span class="arrow">→</span></a>
         <a class="btn btn--ghost" href="index.html">Strona główna</a>

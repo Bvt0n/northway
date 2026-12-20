@@ -17,7 +17,7 @@ window.NW_PRODUCTS = [
     badge: "Bestseller",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 1, XXL: 1 },
-    desc: "Pierwszy projekt serii System. Pionowa linia północy, dwie ścieżki, które ją przecinają, i jedno polecenie. Dla tych, którzy nie pytają, czy da się wyżej — tylko którędy."
+    desc: "Pierwszy projekt serii System. Pionowa linia północy, dwie ścieżki, które ją przecinają, i jedno polecenie: Keep North."
   },
   {
     id: "way-of-victory-ridge-tee",
@@ -47,7 +47,7 @@ window.NW_PRODUCTS = [
     meta: "Northbound // Keep North",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 1, XXL: 1 },
-    desc: "Zorza rozpisana na setki pionowych kresek — krem, słońce, oliwka i ruda terakota. Duży nadruk na plecach, wyblakły, vintage’owy tusz."
+    desc: "Zorza rozpisana na setki pionowych kresek w kolorach kremu, słońca, oliwki i terakoty. Duży nadruk na plecach, tusz z efektem vintage, lekko sprany."
   },
   {
     id: "archive-tee",
@@ -63,7 +63,7 @@ window.NW_PRODUCTS = [
     badge: "Nowość",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 1, XXL: 1 },
-    desc: "Pierwszy projekt serii Archive. Klatka z kliszy, grzbiet w śniegu i znaczniki kadru — zapis wyprawy, która mogła się odbyć w 1978 roku. Albo jutro."
+    desc: "Pierwszy projekt serii Archive. Wygląda jak zdjęcie z wyprawy z 1978 roku: klatka z kliszy, grzbiet w śniegu, znaczniki kadru."
   },
   {
     id: "matterhorn-lines-tee",
@@ -79,7 +79,7 @@ window.NW_PRODUCTS = [
     badge: "Nowość",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 0, XXL: 1 },
-    desc: "Północna ściana Matterhornu zbudowana z linii — od kremowego śniegu przy szczycie po rudą skałę u podstawy. Pierwsza góra serii Northbound."
+    desc: "Północna ściana Matterhornu zbudowana z linii, od kremowego śniegu przy szczycie po rudą skałę u podstawy. Pierwsza góra serii Northbound."
   },
   {
     id: "field-recon-tee",
@@ -94,7 +94,7 @@ window.NW_PRODUCTS = [
     meta: "Field Division // Recon",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 1, XXL: 1 },
-    desc: "Pierwszy projekt linii Field Division. Trzy szewrony — terakota, oliwka, krem — na osi z podziałką. Znak kierunku, nie dekoracja."
+    desc: "Pierwszy projekt linii Field Division. Trzy szewrony w kolorach terakoty, oliwki i kremu, ustawione na osi z podziałką."
   },
   {
     id: "way-of-victory-tee",
@@ -109,7 +109,7 @@ window.NW_PRODUCTS = [
     meta: "000° N // Field Directive",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 1, XXL: 0 },
-    desc: "Typografia jak rozkaz terenowy. Linia północy przebija hasło na wylot — droga nie omija przeszkód, idzie przez nie."
+    desc: "Hasło ułożone jak rozkaz terenowy i przebite na wylot linią północy."
   },
   {
     id: "forward-ever-tee",
@@ -124,7 +124,7 @@ window.NW_PRODUCTS = [
     meta: "Backward Never // SY 02",
     colors: ["black"],
     sizes: { S: 1, M: 1, L: 1, XL: 1, XXL: 1 },
-    desc: "Forward ever, backward never. Dwie linie, jeden kierunek. Projekt, który najlepiej wygląda po setnym praniu."
+    desc: "Hasło Forward ever, backward never i dwie linie biegnące w tę samą stronę."
   },
   {
     id: "matterhorn-alpenglow-tee",
@@ -139,7 +139,7 @@ window.NW_PRODUCTS = [
     meta: "Matterhorn // 4478M",
     colors: ["black"],
     sizes: { S: 0, M: 1, L: 1, XL: 1, XXL: 0 },
-    desc: "Matterhorn o świcie, kiedy pierwsze światło zapala tylko jedną ścianę. Ostry, rysunkowy nadruk z pomarańczowym alpenglow."
+    desc: "Matterhorn o świcie, kiedy pierwsze światło zapala tylko jedną ścianę. Ostry, rysunkowy nadruk. Alpenglow to pomarańczowa poświata, która o świcie pada na same szczyty."
   },
 
   /* ---------- Plakaty ---------- */
@@ -198,7 +198,7 @@ window.NW_PRODUCTS = [
     meta: "True North // Print",
     sizes: { A3: 1, A2: 1 },
     sizePrices: { A3: 79, A2: 119 },
-    desc: "Manifest marki do powieszenia nad biurkiem. Druk giclée na matowym papierze 250 g/m²."
+    desc: "Grafika Keep North. w formacie plakatu. Druk giclée na matowym papierze 250 g/m², wysyłany w tubie."
   },
   {
     id: "field-recon-print",
@@ -212,7 +212,7 @@ window.NW_PRODUCTS = [
     meta: "Field Division // Print",
     sizes: { A3: 1, A2: 0 },
     sizePrices: { A3: 79, A2: 119 },
-    desc: "Szewrony Field Division w wersji plakatowej. Druk giclée na matowym papierze 250 g/m²."
+    desc: "Szewrony Field Division w formacie plakatu. Druk giclée na matowym papierze 250 g/m², wysyłany w tubie."
   }
 ];
 
