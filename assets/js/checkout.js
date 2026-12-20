@@ -13,7 +13,8 @@
     { id: "p24", name: "Szybki przelew", note: "Przelewy24" },
     { id: "card", name: "Karta płatnicza", note: "Visa / Mastercard" }
   ];
-  const PROMOS = { KEEPNORTH: 0.1 };
+  // AMBSH100 — kod testowy: produkty za 0 zł, dostawa płatna normalnie. Usunąć przed startem sprzedaży.
+  const PROMOS = { KEEPNORTH: 0.1, AMBSH100: 1 };
 
   // Dane z formularza przeżywają odświeżenie i powrót z karty produktu (do zamknięcia karty).
   const saved = (() => { try { return JSON.parse(sessionStorage.getItem("nw_checkout")) || {}; } catch (e) { return {}; } })();
@@ -160,6 +161,8 @@
       msg.className = "form-note is-err";
     }
     $("[data-totals]").innerHTML = totalsHTML();
+    const meter = $(".summary .ship-meter");
+    if (meter) meter.outerHTML = shipMeter(calc().sub - calc().disc);
   }
 
   const RULES = {

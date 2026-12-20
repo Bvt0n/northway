@@ -174,7 +174,7 @@
     const h = $("#site-header");
     if (h) {
       h.outerHTML = `<a class="skip" href="#main">Przejdź do treści</a>
-<div class="announce label"><span>Darmowa dostawa od ${FREE_SHIP} zł</span><span class="hide-s">Wysyłka w 48 h</span><span class="hide-s">30 dni na zwrot</span></div>
+<div class="announce label"><span>Darmowa dostawa od ${FREE_SHIP} zł</span><span class="hide-s">Wysyłka w 2 dni robocze</span><span class="hide-s">30 dni na zwrot</span></div>
 <header class="header">
   <div class="wrap header__in">
     <div class="header__left">
