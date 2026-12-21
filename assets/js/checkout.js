@@ -201,7 +201,8 @@
 
     const t = calc();
     const order = {
-      no: "NW-" + Date.now().toString(36).toUpperCase().slice(-6),
+      // same cyfry: w numerze dyktowanym przez telefon albo przepisywanym z maila nie pomyli się 0 z O
+      no: "NW-" + String(Date.now()).slice(-8),
       at: new Date().toISOString(),
       items: Cart.read(),
       ship: state.ship, pay: state.pay, promo: state.promo || null,

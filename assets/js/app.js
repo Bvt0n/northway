@@ -71,7 +71,7 @@
   </div>
   <div class="card__body">
     <span class="label label--olive">${esc(p.code)} · ${esc(collName(p))}</span>
-    <h3 class="h3">${esc(p.name)}</h3>
+    <h3 class="h3" lang="en" style="--chars:${longestWord(p.name)}">${esc(p.name)}</h3>
     <span class="card__price">${pr}</span>
     <span class="card__fit">${esc(p.fit)}</span>
     ${swatches ? `<span class="card__swatches">${swatches}</span>` : ""}
@@ -666,8 +666,13 @@
   const zoomIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>';
 
   /* ---------- Init ---------- */
+  // Najdłuższe słowo nagłówka (np. PRYWATNOŚCI) ustala górną granicę rozmiaru czcionki w CSS,
+  // żeby duży nagłówek na telefonie nie wychodził poza ekran.
+  const longestWord = (s) => Math.max(...String(s).trim().split(/[\s\u00AD]+/).map((w) => w.length));
+
   function init() {
     renderLayout();
+    $$(".page-head .h1, .feature .h2").forEach((h) => h.style.setProperty("--chars", longestWord(h.innerText)));
     updateCount();
     document.addEventListener("cart:change", () => {
       updateCount();
@@ -709,7 +714,7 @@
   window.NW = {
     PRODUCTS, COLORS, FREE_SHIP, $, $$, esc, price, byId, unitPrice, url, card, mockup,
     monogram, scalebar, crosshair, Cart, lineItem, bindLineControls, shipMeter, toast, openCart,
-    observeReveals, EMAIL_RE, Lightbox, fullSrc, zoomIcon
+    observeReveals, EMAIL_RE, Lightbox, fullSrc, zoomIcon, longestWord
   };
 
   // Skrypty są ładowane na końcu <body>, więc DOM jest już gotowy.

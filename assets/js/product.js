@@ -9,7 +9,7 @@
   if (!p) {
     root.innerHTML = `<div class="lost" style="grid-column:1/-1">
       <p class="label label--olive">Błąd nawigacji // 404</p>
-      <h1 class="h1">Zgubiony<br>szlak.</h1>
+      <h1 class="h1 fit" style="--fs:clamp(44px,7vw,112px);--chars:8">Zgubiony<br>szlak.</h1>
       <p class="lead">Tego produktu nie ma na mapie. Może seria się skończyła.</p>
       <div><a class="btn btn--primary" href="sklep.html">Wróć do sklepu <span class="arrow">→</span></a></div></div>`;
     $("[data-related]").closest("section").remove();
@@ -62,7 +62,7 @@
 
   <div class="buy">
     <p class="label label--olive"><span>${esc(p.code)}</span><span>//</span><span>${esc(p.meta)}</span></p>
-    <h1 class="h1" style="font-size:clamp(36px,4.4vw,64px)">${esc(p.name)}</h1>
+    <h1 class="h1 buy__title" lang="en" style="--chars:${NW.longestWord(p.name)}">${esc(p.name)}</h1>
     <p class="buy__fit">${esc(p.fit)}${isTee ? `, ${COLORS[state.color].label}, 100% bawełna, 240 g/m²` : ""}</p>
     <p class="buy__price" data-price>${price(p.sizePrices ? Math.min(...Object.values(p.sizePrices)) : p.price)}</p>
 
@@ -79,8 +79,9 @@
         <button class="label" type="button" data-open-sizes>${isTee ? "Tabela rozmiarów" : "Wymiary"}</button>
       </div>
       <div class="sizes" role="group" aria-label="${isTee ? "Rozmiar" : "Format"}">
-        ${sizes.map((s) => `<button class="size-opt" type="button" data-size="${s}" aria-pressed="false" ${p.sizes[s] ? "" : 'disabled aria-label="' + s + ' — wyprzedane"'}>${s}</button>`).join("")}
+        ${sizes.map((s) => `<button class="size-opt" type="button" data-size="${s}" aria-pressed="false" ${p.sizes[s] ? "" : 'disabled aria-label="' + s + ', wyprzedane"'}>${s}</button>`).join("")}
       </div>
+      ${(() => { const out = sizes.filter((s) => !p.sizes[s]); return out.length && out.length < sizes.length ? `<p class="label label--dim sizes__note">Wyprzedane: ${out.join(", ")}</p>` : ""; })()}
     </div>
 
     <div class="buy__actions">
