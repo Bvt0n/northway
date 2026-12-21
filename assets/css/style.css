@@ -203,6 +203,12 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .hero__art {
   position: absolute; right: -6%; top: 12%; width: min(50vw, 780px); z-index: 1;
   pointer-events: none;
+  /* zorza wygasa tam, gdzie wchodzi pod tekst; przejście po krzywej (ease-in-out), bo liniowe zostawia widoczną krawędź */
+  --fade: transparent 0%, rgb(0 0 0 / .013) 8%, rgb(0 0 0 / .049) 15.5%, rgb(0 0 0 / .104) 22.5%, rgb(0 0 0 / .175) 29%,
+    rgb(0 0 0 / .259) 35.3%, rgb(0 0 0 / .352) 41.2%, rgb(0 0 0 / .45) 47.1%, rgb(0 0 0 / .55) 52.9%, rgb(0 0 0 / .648) 58.8%,
+    rgb(0 0 0 / .741) 64.7%, rgb(0 0 0 / .825) 71%, rgb(0 0 0 / .896) 77.5%, rgb(0 0 0 / .951) 84.5%, rgb(0 0 0 / .987) 91.9%, #000 100%;
+  -webkit-mask: linear-gradient(to right, var(--fade)) left / 55% 100% no-repeat, linear-gradient(#000, #000) right / 45.5% 100% no-repeat;
+  mask: linear-gradient(to right, var(--fade)) left / 55% 100% no-repeat, linear-gradient(#000, #000) right / 45.5% 100% no-repeat;
 }
 .hero__art img { width: 100%; height: auto; }
 .hero__north {
@@ -743,7 +749,11 @@ html.is-locked { overflow: hidden; }
   .footer__brand { grid-column: 1 / -1; }
   .principle { grid-template-columns: 1fr; gap: 8px; }
   /* zorza schodzi w prawy dolny róg, żeby nie wchodzić pod tekst */
-  .hero__art { width: 72vw; right: -26vw; top: auto; bottom: 3%; opacity: .5; }
+  .hero__art {
+    width: 72vw; right: -26vw; top: auto; bottom: 3%; opacity: .5;
+    -webkit-mask: linear-gradient(to bottom, var(--fade)) top / 100% 70% no-repeat, linear-gradient(#000, #000) bottom / 100% 30.5% no-repeat;
+    mask: linear-gradient(to bottom, var(--fade)) top / 100% 70% no-repeat, linear-gradient(#000, #000) bottom / 100% 30.5% no-repeat;
+  }
   .hero__main { grid-column: 1 / -1; }
   .hero__main .lead { max-width: 32ch; }
   .look__lead { text-align: left; }
